@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIM MCP 安裝教學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 工地同仁也能一看就懂，口語、大字、一次只講一步
+   IDEA: 像施工 SOP 看板：左邊是現場照片（示意畫面），右邊是這一步要做的事
+   PICTURE: 每一步一張 Windows／Revit／Claude 示意畫面，要按的地方用橘色脈動框＋編號標出來
+   COLOUR and TYPE: 白底、深墨字、Claude 橘當「要按這裡」、Autodesk 藍當進度；Noto Sans TC
+   LAYOUT: 上方步驟列，中間大圖＋說明，下方常見問題；手機時圖在上、說明在下 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121316);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5b616e,#a3a9b5);
+ --line:light-dark(#e3e6eb,#2c3038);--soft:light-dark(#f3f5f8,#1b1d22);--desk:light-dark(#dde6f0,#262b35);
+ --acc:light-dark(#e8590c,#ff7a2e);--accs:light-dark(#fff1e8,#3a2418);--blue:light-dark(#0a6fb8,#5aaeea);--ok:light-dark(#178a4c,#4ad08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+header{padding-bottom:0}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:0 0 6px;font-weight:900;text-wrap:balance}
+.sub{color:var(--mut);margin:0}
+.meter{height:8px;background:var(--soft);border-radius:8px;margin:18px 0 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:8px;transition:width .35s}
+
+.rail{display:flex;gap:8px;padding:14px max(4vw,16px);max-width:calc(1240px + 8vw);margin:0 auto;scrollbar-width:thin}
+.rail button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:30px;font-size:15px;white-space:nowrap}
+.rail button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-size:14px}
+.rail button.done b{background:var(--blue);color:#fff}
+.rail button.cur{border-color:var(--acc);background:var(--accs)}
+.rail button.cur b{background:var(--acc);color:#fff}
+
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;padding-top:8px}
+.pic{background:var(--desk);border-radius:16px;padding:clamp(14px,2.4vw,28px);min-height:400px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.pic .tag{position:absolute;top:10px;left:14px;font-size:13px;color:var(--mut)}
+.pic:has(.tag){padding-top:40px}
+.txt .no{font-size:15px;color:var(--acc);font-weight:700;margin:0}
+.txt h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:4px 0 16px;font-weight:900;text-wrap:balance}
+.txt ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.txt ol li{counter-increment:s;position:relative;padding:0 0 14px 44px;font-size:18px}
+.txt ol li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.txt ol.plain li::before{background:var(--soft);color:var(--ink)}
+.txt kbd,.k{font:inherit;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.note{border-radius:12px;padding:12px 16px;margin:6px 0 0;font-size:16px;background:var(--soft)}
+.note.warn{background:var(--accs)}
+.note b{display:block}
+.copy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:8px 8px 8px 14px;margin:8px 0 4px}
+.copy span{flex:1 1 180px;font-weight:700;overflow-wrap:anywhere}
+.copy button,.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 16px;font-size:15px}
+.nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;font-size:18px;padding:10px 26px;flex:1 1 220px}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* 示意畫面零件 */
+.win{background:#fff;color:#1b1b1b;border:1px solid #c3c9d2;border-radius:9px;box-shadow:0 10px 30px rgba(20,30,50,.18);font-size:14px;line-height:1.45}
+.bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-bottom:1px solid #e3e6ea;font-size:13px;color:#333}
+.bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;gap:2px}.ctl i{font-style:normal;width:34px;height:26px;display:grid;place-items:center;border-radius:4px;position:relative}
+.ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;color:#fff;font-weight:900;font-size:16px;flex:none;position:relative}
+.ico.sm{width:20px;height:20px;font-size:11px;border-radius:5px}
+.rv{background:#1f6fb5}.cl{background:#d97757;border-radius:50%}.zp{background:#e0a400;font-size:11px}.fd{background:#f2c14e}.tx{background:#8a94a3;font-size:10px}.cm{background:#3b3b3b;font-size:10px}
+.hot{position:relative;border-radius:6px;animation:pulse 1.5s ease-out infinite;box-shadow:0 0 0 3px #e8590c;z-index:2}
+@keyframes pulse{0%{box-shadow:0 0 0 3px #e8590c,0 0 0 3px rgba(232,89,12,.55)}100%{box-shadow:0 0 0 3px #e8590c,0 0 0 16px rgba(232,89,12,0)}}
+@media (prefers-reduced-motion:reduce){.hot{animation:none}.meter i{transition:none}.con p{animation:none!important;opacity:1!important}}
+.n{position:absolute;top:-13px;right:-13px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#e8590c;color:#fff;font:700 13px/26px "Noto Sans TC",sans-serif;text-align:center;white-space:nowrap;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.n.l{right:auto;left:-13px}
+.menu{background:#fff;color:#1b1b1b;border:1px solid #c9ced6;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:5px;font-size:14px;width:max-content;max-width:100%}
+.menu div{padding:7px 14px;border-radius:5px;white-space:nowrap}
+.menu .sep{height:1px;padding:0;margin:4px 0;background:#e5e7eb}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px;align-items:start}
+.cap{font-size:14px;color:var(--ink);font-weight:700;margin:0 0 8px}
+.rows .row{display:flex;align-items:center;gap:10px;padding:6px 12px;position:relative}
+.rows .row .ty{margin-left:auto;color:#6b7280;font-size:12px;white-space:nowrap}
+.rows .row.sel{background:#dbeafe}
+.rows .row span:not(.ico):not(.ty){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btnw{display:inline-block;border:1px solid #b6bcc6;background:#f3f4f6;border-radius:5px;padding:5px 18px;font-size:13px;position:relative;white-space:nowrap}
+.btnw.pri{background:#0067c0;border-color:#0067c0;color:#fff}
+
+.desk2{position:relative;min-height:330px}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:46px;background:#eef1f6;border-radius:0 0 10px 10px;border-top:1px solid #cfd5de;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#333;font-size:13px}
+.taskbar .l{display:flex;gap:6px}.taskbar .l i{width:26px;height:26px;border-radius:6px;background:#cdd6e3}
+.taskbar .r{display:flex;gap:12px;align-items:center}
+.chev{font-style:normal;width:30px;height:30px;display:grid;place-items:center;font-weight:700;font-size:16px}
+.traypop{position:absolute;bottom:58px;right:96px;background:#f7f8fa;border:1px solid #c9ced6;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px;display:grid;grid-template-columns:repeat(3,26px);gap:12px}
+.traypop i{width:26px;height:26px;border-radius:6px;background:#cfd6e0}
+.traypop .ico.sm{width:26px;height:26px}
+.cmenu{position:absolute;right:6px;bottom:156px}
+.con{background:#0c0c0c;color:#cccccc;font:13px/1.55 Consolas,"Cascadia Mono","Microsoft JhengHei",monospace;padding:12px 14px;border-radius:0 0 9px 9px;min-height:300px}
+.con p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;opacity:0;animation:in .2s forwards}
+@keyframes in{to{opacity:1}}
+.con .c{color:#3ad1e6}.con .g{color:#4ade80}.con .y{color:#facc15}
+.con .press{display:inline-block;padding:1px 6px;position:relative}
+.ss{background:#0063b1;color:#fff;border-radius:9px;padding:18px;font-size:13px;box-shadow:0 10px 30px rgba(20,30,50,.18)}
+.ss h4{font-size:20px;font-weight:400;margin:0 0 8px}
+.ss u{display:inline-block;position:relative;margin:6px 0 14px;padding:0 3px}
+.ss .end{text-align:right}.ss .end .btnw{background:transparent;color:#fff;border-color:#fff}
+.rbtns{display:flex;flex-direction:column;gap:12px;padding:16px;align-items:stretch}
+.rbtns .btnw{text-align:left;padding:10px 14px;font-size:14px}
+.tabs{display:flex;gap:2px;padding:0 6px;background:#f1f3f6;border-bottom:1px solid #d5dae1;font-size:13px;overflow:hidden}
+.tabs span{padding:7px 10px;white-space:nowrap;position:relative}
+.tabs span.hot{background:#fff;font-weight:700;color:#1f6fb5;padding:7px 14px}
+.ribbon{height:64px;background:#fff;border-bottom:1px solid #d5dae1;display:flex;gap:10px;padding:10px}
+.ribbon i{width:42px;border-radius:6px;background:#eceff3}
+.viewa{height:150px;background:#fbfbfb;background-image:linear-gradient(#eef0f3 1px,transparent 1px),linear-gradient(90deg,#eef0f3 1px,transparent 1px);background-size:22px 22px;border-radius:0 0 9px 9px}
+.chat{display:grid;grid-template-columns:52px minmax(0,1fr)}
+.chat .side{background:#f4f2ee;border-right:1px solid #e6e2da;border-radius:0 0 0 9px}
+.chat .main{padding:16px;display:flex;flex-direction:column;gap:12px;background:#faf9f6;border-radius:0 0 9px 0}
+.ub{align-self:flex-end;background:#ece8e1;border-radius:14px;padding:8px 14px;max-width:85%}
+.perm{border:1px solid #d6d1c7;background:#fff;border-radius:12px;padding:12px}
+.perm .b{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ab{display:flex;gap:10px;align-items:flex-start}
+.ok{display:inline-flex;align-items:center;gap:6px;color:#178a4c;font-weight:700}
+.ok::before{content:"";width:10px;height:10px;border-radius:50%;background:#22c55e}
+.inp{border:1px solid #d6d1c7;background:#fff;border-radius:14px;padding:10px 14px;color:#8b8b8b}
+.tiles{display:grid;gap:14px}
+.tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;text-align:left;background:#fff;color:#1b1b1b;border:2px solid #c9d1dc;border-radius:14px;padding:14px 16px;min-height:72px}
+.tile b{display:block;font-size:17px}.tile small{display:block;color:#5b616e;font-size:13px;overflow-wrap:anywhere}
+.tile .ck{width:30px;height:30px;border-radius:50%;border:2px solid #b8c0cc;display:grid;place-items:center;color:#fff;font-weight:900;font-style:normal}
+.tile.on{border-color:#178a4c;background:#f0faf4}.tile.on .ck{background:#178a4c;border-color:#178a4c}
+.donefig{display:grid;place-items:center;gap:12px;text-align:center;color:var(--ink)}
+.donefig svg{width:min(180px,50%);height:auto}
+.donefig p{margin:0;font-size:20px;font-weight:700}
+
+.faq h2{font-size:clamp(26px,3vw,34px);margin:0 0 4px;font-weight:900}
+.faq .sub{margin-bottom:16px}
+details{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--bg)}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;list-style-position:outside;min-height:44px}
+details>div{padding:0 18px 16px;color:var(--ink)}
+details>div p{margin:0 0 8px}
+.go{border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;padding:0;min-height:0}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.pic{min-height:0}}
+@media(max-width:600px){body{font-size:16px}.txt ol li{font-size:17px}.traypop{right:70px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <h1>BIM MCP 安裝教學：讓 Claude 直接操作 Revit 2027</h1>
+ <p class="sub">跟著圖一步一步按，大約 10 分鐘。橘色框框閃的地方，就是你要按的地方。</p>
+ <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+</div></header>
+
+<nav class="rail scroll" id="rail" aria-label="步驟"></nav>
+
+<main class="band stage wrap" id="stage" style="padding-top:8px">
+ <div class="pic" id="pic" aria-label="示意畫面"></div>
+ <div class="txt">
+  <p class="no" id="no"></p>
+  <h2 id="ttl"></h2>
+  <div id="body"></div>
+  <div class="nav">
+   <button class="btn" id="prev">← 上一步</button>
+   <button class="btn main" id="next">做完了，下一步 →</button>
+  </div>
+ </div>
+</main>
+
+<section class="band faq" id="faq"><div class="wrap">
+ <h2>卡住了？看這裡</h2>
+ <p class="sub">黑色安裝視窗如果出現紅字，照紅字的內容找下面對應的那一條。</p>
+ <div id="faqs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p>安裝包：BIM-MCP_R2027_組員安裝包_20261125 · Revit 2027 外掛 Horizun.Revit.dll 3.0.1.0 · MCP 伺服器 bim-mcp.exe 1.0.1.0 · 打包時間 2026-11-25</p>
+ <p>畫面為示意圖，實際按鈕文字可能因 Windows、Revit 語言版本略有不同。有問題請找 BIM 組。</p>
+</div></footer>
+
+<script>
+{
+const N=(t,c='')=>`<b class="n ${c}">${t}</b>`;
+const winbar=(icon,title,x='')=>`<div class="bar">${icon}<span class="t">${title}</span><span class="ctl"><i>—</i><i>▢</i><i class="${x}">✕${x?N(1):''}</i></span></div>`;
+const copyBox=t=>`<div class="copy"><span>${t}</span><button data-copy="${t.replace(/"/g,'&quot;')}">複製</button></div>`;
+
+const S=[
+{r:'準備',t:'開始前，先確認這 3 件事',
+ pic:`<div class="tiles" id="tiles">
+  <button class="tile" data-k="rv"><span class="ico rv">R</span><span><b>Revit 2027</b><small>電腦裡已經裝好（2027.4 也可以）</small></span><i class="ck">✓</i></button>
+  <button class="tile" data-k="cl"><span class="ico cl">C</span><span><b>Claude 桌面版</b><small>已經安裝，而且有登入帳號</small></span><i class="ck">✓</i></button>
+  <button class="tile" data-k="zp"><span class="ico zp">ZIP</span><span><b>安裝包 zip 檔</b><small>BIM-MCP_R2027_組員安裝包_20261125.zip</small></span><i class="ck">✓</i></button>
+ </div>`,
+ body:`<ol class="plain"><li>左邊三項都有了，就點一下打勾。</li><li>不用另外裝 .NET 或 Python，安裝包裡都有。</li></ol>
+ <p class="note"><b>還沒有 Claude 桌面版？</b>請先找 BIM 組協助安裝並登入，再回來這一頁。</p>`},
+
+{r:'關 Revit',t:'把所有 Revit 都關掉',
+ pic:`<div class="win">${winbar('<span class="ico rv sm">R</span>','Autodesk Revit 2027 - 專案1.rvt','hot')}<div class="viewa" style="height:240px"></div></div>`,
+ body:`<ol><li>先<b>存檔</b>。</li><li>按 Revit 視窗右上角的 <span class="k">✕</span> 關掉。</li><li>有開好幾個 Revit（例如 2024 和 2027 都開著）要<b>全部</b>關掉。</li></ol>
+ <p class="note warn"><b>為什麼？</b>Revit 開著的時候裝不進去，安裝程式會直接停下來。</p>`},
+
+{r:'關 Claude',t:'把 Claude 完全結束',
+ pic:`<div class="desk2">
+  <div class="cmenu menu"><div>顯示 Claude</div><div class="sep"></div><div class="hot">結束（Quit）${N(3)}</div></div>
+  <div class="traypop"><i></i><i></i><i></i><i></i><span class="ico cl sm hot">C${N(2)}</span><i></i></div>
+  <div class="taskbar"><span class="l"><i></i><i></i><i></i><i></i></span><span class="r"><i class="chev hot">^${N(1)}</i><span>中</span><span>14:55</span></span></div>
+ </div>`,
+ body:`<ol><li>點螢幕<b>右下角</b>工作列的 <span class="k">^</span> 小箭頭。</li><li>在橘色的 Claude 圖示上按<b>滑鼠右鍵</b>。</li><li>選「<b>結束</b>」（英文是 Quit）。</li></ol>
+ <p class="note warn"><b>只按視窗的 ✕ 不算！</b>Claude 會躲在背景繼續跑，安裝會失敗。一定要從右下角結束。</p>`},
+
+{r:'解壓縮',t:'把安裝包解壓縮',
+ pic:`<div class="duo">
+  <div><p class="cap">① 在 zip 上按右鍵</p><div class="win">${winbar('<span class="ico fd sm"></span>','下載')}
+   <div class="rows" style="padding:6px 0 10px"><div class="row sel"><span class="ico zp sm">Z</span><span>BIM-MCP_R2027_組員安裝包_20261125.zip</span></div><div class="row"><span class="ico tx sm">PDF</span><span>其他檔案.pdf</span></div>
+   <div class="menu" style="margin:2px 0 0 36px"><div>開啟</div><div class="hot">全部解壓縮…${N(1)}</div><div>複製</div><div class="sep"></div><div>內容</div></div></div></div></div>
+  <div><p class="cap">② 按「解壓縮」</p><div class="win"><div class="bar"><span class="t">解壓縮 (壓縮的) 資料夾</span></div>
+   <div style="padding:14px"><p style="margin:0 0 6px">檔案會解壓縮至這個資料夾：</p><div style="border:1px solid #b6bcc6;border-radius:4px;padding:5px 8px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">C:\\Users\\你的帳號\\Downloads\\BIM-MCP_R2027_組員安裝包_20261125</div>
+   <p style="margin:10px 0 16px">☑ 完成時顯示解壓縮的檔案</p><div style="text-align:right;display:flex;gap:8px;justify-content:flex-end"><span class="btnw pri hot">解壓縮${N(2)}</span><span class="btnw">取消</span></div></div></div></div>
+ </div>`,
+ body:`<ol><li>在 zip 檔上按<b>滑鼠右鍵</b> →「<b>全部解壓縮…</b>」。</li><li>直接按「<b>解壓縮</b>」，位置不用改。</li></ol>
+ <p class="note"><b>右鍵選單找不到？</b>Windows 11 請先按「顯示其他選項」。</p>
+ <p class="note warn"><b>不要</b>雙擊 zip 進去直接執行裡面的檔案，一定要先解壓縮。</p>`},
+
+{r:'執行安裝',t:'雙擊 INSTALL.cmd',
+ pic:`<div class="duo">
+  <div><p class="cap">解壓出來的資料夾</p><div class="win">${winbar('<span class="ico fd sm"></span>','BIM-MCP_R2027_組員安裝包_20261125')}
+   <div class="rows" style="padding:6px 0 8px">
+    <div class="row"><span class="ico fd sm"></span><span>addin</span><span class="ty">檔案資料夾</span></div>
+    <div class="row"><span class="ico fd sm"></span><span>server</span><span class="ty">檔案資料夾</span></div>
+    <div class="row sel hot" style="margin:6px 8px"><span class="ico cm sm">&gt;_</span><div style="line-height:1.25"><b>INSTALL.cmd</b><br><small style="color:#555">Windows 命令指令碼</small></div>${N('點兩下')}</div>
+    <div class="row"><span class="ico tx sm">PS</span><span>install.ps1</span></div>
+    <div class="row"><span class="ico cm sm">&gt;_</span><span>UNINSTALL.cmd</span></div>
+    <div class="row"><span class="ico tx sm">PS</span><span>uninstall.ps1</span></div>
+    <div class="row"><span class="ico tx sm">TXT</span><span>版本.txt</span></div>
+    <div class="row"><span class="ico tx sm">TXT</span><span>請先看我.txt</span></div>
+   </div></div></div>
+  <div><p class="cap">如果跳出這個藍色視窗</p><div class="ss"><h4>Windows 已保護您的電腦</h4><p style="margin:0">Microsoft Defender SmartScreen 已防止某個無法辨識的應用程式啟動…</p>
+   <u class="hot">其他資訊${N(1)}</u><div class="end"><span class="btnw hot">仍要執行${N(2)}</span></div></div></div>
+ </div>`,
+ body:`<ol><li>打開剛剛解壓出來的資料夾。如果裡面只有<b>一個同名資料夾</b>，再點進去一層。</li><li>找到 <b>INSTALL.cmd</b>，滑鼠左鍵<b>點兩下</b>。</li></ol>
+ <p class="note"><b>只看到 INSTALL、沒有 .cmd？</b>那是 Windows 把副檔名藏起來了。找類型寫「Windows 命令指令碼」的那個。</p>
+ <p class="note warn"><b>跳出藍色警告？</b>按「其他資訊」→「仍要執行」。這是公司 BIM 組自己做的工具，可以放心。</p>`},
+
+{r:'等完成',t:'等黑色視窗跑完',
+ pic:`<div class="win"><div class="bar"><span class="ico cm sm">&gt;_</span><span class="t">C:\\Windows\\System32\\cmd.exe</span></div><div class="con" id="con"></div></div>`,
+ body:`<ol><li>畫面會從 <b>[1/6]</b> 跑到 <b>[6/6]</b>，稍等一下，什麼都不用按。</li><li>看到綠字「<b>安裝完成</b>」。</li><li>按鍵盤<b>任意一個鍵</b>，視窗就會關掉。</li></ol>
+ <p class="note">預設裝到 <strong>D:\\BIM-MCP</strong>；電腦沒有 D 槽就自動裝到 <strong>C:\\BIM-MCP</strong>。</p>
+ <p class="note warn"><b>出現紅字「安裝失敗」？</b><button class="go" data-go="faq">看下面「卡住了？」</button>，照紅字的內容處理。</p>`},
+
+{r:'開 Claude',t:'重新打開 Claude',
+ pic:`<div class="win"><div style="padding:16px"><div style="border:2px solid #0067c0;border-radius:20px;padding:8px 16px;font-size:15px">⌕&nbsp; Claude</div>
+  <p style="margin:16px 0 8px;font-size:13px;color:#555">最佳比對</p>
+  <div class="row hot" style="display:flex;align-items:center;gap:12px;padding:10px;background:#eef4fb;border-radius:8px"><span class="ico cl">C</span><span><b>Claude</b><br><small style="color:#666">應用程式</small></span>${N('點這裡')}</div>
+  <div style="height:120px"></div></div></div>`,
+ body:`<ol><li>按鍵盤的 <span class="k">⊞ Windows</span> 鍵（或點左下角開始）。</li><li>輸入 <b>Claude</b>。</li><li>點一下 Claude 打開它。</li></ol>
+ <p class="note">Claude 打開時會自動讀取剛剛裝好的 BIM MCP 設定。</p>`},
+
+{r:'Always Load',t:'打開 Revit 2027，選「Always Load」',
+ pic:`<div class="win" style="max-width:520px;margin:0 auto;width:100%"><div class="bar"><span class="ico rv sm">R</span><span class="t">安全性 - 未簽署的增益集（Security - Unsigned Add-In）</span><span class="ctl"><i>✕</i></span></div>
+  <div style="padding:16px 16px 0"><p style="margin:0 0 4px"><b>無法驗證這個增益集的發行者。</b></p><p style="margin:0;color:#555;font-size:13px">名稱：BIM MCP　·　廠商：HRZN（豐譽營造股份有限公司 BIM 組）</p></div>
+  <div class="rbtns"><span class="btnw hot">Always Load（一律載入）${N('選這個')}</span><span class="btnw">Load Once（載入一次）</span><span class="btnw">Do Not Load（不載入）</span></div></div>`,
+ body:`<ol><li>打開 <b>Revit 2027</b>。</li><li>跳出安全性視窗時，按「<b>Always Load（一律載入）</b>」。</li></ol>
+ <p class="note">選了一律載入，以後就不會再問。</p>
+ <p class="note warn"><b>不小心按到「不載入」？</b>關掉 Revit 再開一次，會再跳出來，這次選 Always Load。</p>`},
+
+{r:'確認頁籤',t:'確認上方有「BIM MCP」頁籤',
+ pic:`<div class="win">${winbar('<span class="ico rv sm">R</span>','Autodesk Revit 2027 - 專案1.rvt')}
+  <div class="tabs scroll" style="overflow:visible;flex-wrap:wrap;padding-top:16px"><span>檔案</span><span>建築</span><span>結構</span><span>系統</span><span>插入</span><span>註解</span><span>視圖</span><span>管理</span><span>增益集</span><span>修改</span><span class="hot">BIM MCP${N('有它就對了')}</span></div>
+  <div class="ribbon"><i></i><i></i><i></i></div><div class="viewa"></div></div>`,
+ body:`<ol><li>打開<b>任何一個專案</b>（.rvt 檔）。</li><li>看最上面那排頁籤，最右邊有「<b>BIM MCP</b>」就成功一半了。</li></ol>
+ <p class="note warn"><b>沒看到？</b><button class="go" data-go="faq">看下面「Revit 沒有 BIM MCP 頁籤」</button>。</p>`},
+
+{r:'測試',t:'在 Claude 測試連線',
+ pic:`<div class="win"><div class="bar"><span class="ico cl sm">C</span><span class="t">Claude</span></div><div class="chat"><div class="side"></div><div class="main">
+  <div class="ub">用 bim_health 檢查 Revit</div>
+  <div class="perm"><b>Claude 想要使用 bim-mcp 的工具：bim_health</b><div class="b"><span class="btnw">允許一次</span><span class="btnw pri hot">一律允許${N(2)}</span></div></div>
+  <div class="ab"><span class="ico cl sm">C</span><div><span class="ok">Revit 2027 連線正常</span><br><span style="color:#444">目前開啟的檔案：專案1.rvt</span></div></div>
+  <div class="inp hot" style="margin-top:6px">輸入訊息…${N(1,'l')}</div>
+  <small style="color:#888">回覆內容為示意，實際文字會不太一樣</small></div></div></div>`,
+ body:`<ol><li>Revit 保持開著。在 Claude 的輸入框貼上這句話，按 Enter：${copyBox('用 bim_health 檢查 Revit')}</li><li>如果 Claude 問能不能使用工具，按「<b>允許</b>」。</li><li>回覆裡看到 <b>Revit 2027</b> 和<b>你開的檔案名稱</b>，就是成功了！</li></ol>
+ <p class="note warn"><b>Claude 說找不到 bim 工具？</b><button class="go" data-go="faq">看下面「Claude 看不到 bim_ 工具」</button>。</p>`},
+
+{r:'完成',t:'裝好了，開始用吧！',
+ pic:`<div class="donefig"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#178a4c"/><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6"/><path d="M36 62l16 16 32-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Claude 已經可以看到你的 Revit 了</p></div>`,
+ body:`<p style="margin:0 0 8px">先開好 Revit 專案，再跟 Claude 說說看：</p>
+ ${copyBox('列出這個專案有哪些樓層和視圖')}${copyBox('統計這個專案所有牆的數量和面積')}${copyBox('檢查風管和梁有沒有衝突')}
+ <p class="note"><b>要讓 Claude 改模型或執行 Python？</b>要先到 Revit 的「BIM MCP」頁籤調整權限。</p>`}
+];
+
+const F=[
+ ['紅字：偵測到 Revit 正在執行','還有 Revit 沒關。把所有 Revit 關掉（也看看工作列有沒有藏著的），再雙擊 INSTALL.cmd 一次。',1],
+ ['紅字：BIM MCP 伺服器正在執行（Claude 開著）','Claude 沒有完全結束。從右下角 ^ → Claude 圖示按右鍵 → 結束，再重新執行 INSTALL.cmd。',2],
+ ['紅字：請先把 zip「全部解壓縮」到一個資料夾','你是直接在 zip 裡面點兩下執行的。先右鍵 → 全部解壓縮，再到解壓出來的資料夾裡執行。',3],
+ ['紅字：安裝包不完整，缺少…','檔案可能沒解壓完整，或被防毒軟體刪掉了。刪掉解壓的資料夾重新解壓縮一次；還是不行就找 BIM 組重新拿安裝包。',3],
+ ['黃字：找不到 Revit 2027 的安裝痕跡','安裝會繼續跑完，不用緊張。但請確認這台電腦真的有裝 Revit 2027，沒有的話外掛不會出現。',0],
+ ['Revit 沒有 BIM MCP 頁籤','<p>1. 確認開的是 <b>Revit 2027</b>，不是 2024 或其他版本。</p><p>2. 開 Revit 時有沒有選「Always Load」？按錯就關掉 Revit 重開再選一次。</p><p>3. 還是沒有：確認這個檔案存在 <code>%APPDATA%\\Autodesk\\Revit\\Addins\\2027\\BIM-MCP.addin</code>（可以貼到檔案總管的網址列），沒有的話重新執行 INSTALL.cmd。</p>',7],
+ ['Claude 看不到 bim_ 工具 / 說沒有這個工具','<p>1. 最常見：Claude 沒有<b>完全結束</b>再開。從右下角 ^ → 右鍵 → 結束，再打開一次。</p><p>2. 防毒軟體可能把 <code>bim-mcp.exe</code> 隔離了，請找 IT 或 BIM 組放行。</p><p>3. 紀錄檔在 <code>%LOCALAPPDATA%\\BIM-MCP\\logs\\bim-mcp.log</code>，找 BIM 組時可以一起附上。</p>',2],
+ ['安裝程式說改不了 Claude 設定檔（要手動設定）','<p>Claude → 設定 → 開發者 → 編輯設定，在 <code>mcpServers</code> 裡加入下面這行（如果裝在 C 槽，把 D 改成 C），存檔後完全結束 Claude 再開：</p>'+copyBox('"bim-mcp": { "command": "D:\\\\BIM-MCP\\\\server\\\\bim-mcp.exe", "args": [] }'),0],
+ ['同時開著 Revit 2024 和 2027','先跟 Claude 說「執行 bim_target year=2027」，它就會操作 2027 那一個。'+copyBox('執行 bim_target year=2027'),0],
+ ['這台電腦也有舊版 Revit 2024 外掛（BIM-MCP 1.0.1）','舊版外掛可能和新版伺服器不相容，請找 BIM 組拿 Revit 2024 用的 3.0.1 版外掛。',0],
+ ['想裝到其他磁碟（例如 E 槽）','在解壓出來的資料夾，網址列輸入 <b>cmd</b> 按 Enter，開啟命令提示字元後執行：'+copyBox('INSTALL.cmd -InstallRoot "E:\\BIM-MCP"'),0],
+ ['要解除安裝','先關掉 Revit 和 Claude，在安裝包資料夾雙擊 <b>UNINSTALL.cmd</b>。',0]
+];
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(store.get('bimmcp-done',[]));
+let checks=store.get('bimmcp-checks',{});
+let cur=0;
+
+$('faqs').innerHTML=F.map(([q,a,s])=>`<details><summary>${q}</summary><div>${a.startsWith('<p>')?a:'<p>'+a+'</p>'}${s?`<p><button class="go" data-step="${s}">回到第 ${s} 步看圖 →</button></p>`:''}</div></details>`).join('');
+
+const CON=[['g','BIM MCP － Revit 2027 外掛＋MCP 伺服器 安裝'],['',''],['c','[1/6] 檢查環境'],['g','  安裝位置：D:\\BIM-MCP'],['c','[2/6] 複製 Revit 2027 外掛'],['g','  D:\\BIM-MCP\\2027\\BIM-MCP'],['c','[3/6] 複製 MCP 伺服器（bim-mcp.exe＋engine）'],['g','  D:\\BIM-MCP\\server'],['c','[4/6] 寫入 Revit 2027 外掛清單（.addin）'],['g','  …\\Revit\\Addins\\2027\\BIM-MCP.addin'],['c','[5/6] 把 bim-mcp 加到 Claude 桌面版'],['g','  已寫入 …\\Claude\\claude_desktop_config.json'],['c','[6/6] Claude Code（有裝才設定）'],['g','  沒有裝 Claude Code，略過'],['',''],['g','安裝完成。接下來：'],['','  1. 完全結束 Claude，再重新開啟。'],['','  2. 開啟 Revit 2027，選「Always Load」…'],['','']];
+
+function rail(){
+ $('rail').innerHTML=S.map((s,i)=>`<button data-step="${i}" class="${i===cur?'cur':''} ${done.has(i)?'done':''}" aria-current="${i===cur?'step':'false'}"><b>${done.has(i)&&i!==cur?'✓':i}</b>${s.r}</button>`).join('');
+ const c=$('rail').querySelector('.cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
+}
+function show(i,scroll){
+ cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];
+ $('no').textContent=cur===0?'開始前':cur===S.length-1?'全部完成':`第 ${cur} 步，共 ${S.length-2} 步`;
+ $('ttl').textContent=s.t;
+ $('pic').innerHTML=(cur>0&&cur<S.length-1?'<span class="tag">示意畫面</span>':'')+s.pic;
+ $('body').innerHTML=s.body;
+ $('prev').disabled=cur===0;
+ $('next').textContent=cur===S.length-1?'回到第一步':cur===S.length-2?'成功了！':'做完了，下一步 →';
+ $('bar').style.width=(cur/(S.length-1)*100)+'%';
+ if(cur===0)for(const t of document.querySelectorAll('.tile'))t.classList.toggle('on',!!checks[t.dataset.k]);
+ if(cur===5){const c=$('con');c.innerHTML=CON.map(([k,t],j)=>`<p class="${k}" style="animation-delay:${j*.18}s">${t||' '}</p>`).join('')+`<p style="animation-delay:${CON.length*.18}s"><span class="press hot">請按任意鍵繼續 . . .</span></p>`;}
+ rail();
+ try{history.replaceState(null,'','#step-'+cur)}catch(e){}
+ if(scroll)$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+function next(){if(cur===S.length-1){show(0,true);return}done.add(cur);store.set('bimmcp-done',[...done]);show(cur+1,true)}
+
+$('next').addEventListener('click',next);
+$('prev').addEventListener('click',()=>show(cur-1,true));
+document.addEventListener('click',e=>{
+ const st=e.target.closest('[data-step]');if(st){show(+st.dataset.step,true);return}
+ const g=e.target.closest('[data-go]');if(g){$('faq').scrollIntoView({behavior:'smooth'});return}
+ const t=e.target.closest('.tile');if(t){checks[t.dataset.k]=!checks[t.dataset.k];t.classList.toggle('on',checks[t.dataset.k]);store.set('bimmcp-checks',checks);return}
+ const cp=e.target.closest('[data-copy]');if(cp){
+  const txt=cp.dataset.copy;const okf=()=>{const o=cp.textContent;cp.textContent='已複製 ✓';setTimeout(()=>cp.textContent=o,1500)};
+  try{navigator.clipboard.writeText(txt).then(okf,()=>sel(cp))}catch(err){sel(cp)}
+ }
+});
+function sel(btn){const sp=btn.previousElementSibling;const r=document.createRange();r.selectNodeContents(sp);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='已選取，請按 Ctrl+C';}
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')show(cur-1,false)});
+function fromHash(){const m=location.hash.match(/^#step-(\d+)$/);if(m)show(+m[1],false);else if(location.hash==='#faq')$('faq').scrollIntoView();}
+window.addEventListener('hashchange',fromHash);
+{const m=location.hash.match(/^#step-(\d+)$/);const f=location.hash==='#faq';show(m?+m[1]:0,false);if(f)$('faq').scrollIntoView();}
+}
+</script>
+</body>
+</html>

@@ -57,6 +57,7 @@ h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:0 0 6px;font-weight:9
 .copy span{flex:1 1 180px;font-weight:700;overflow-wrap:anywhere}
 .copy button,.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 16px;font-size:15px}
 .nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:10px;padding:10px 20px;min-height:48px}.dl small{font-weight:400;font-size:14px;opacity:.9}.dl:hover{filter:brightness(1.08)}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;font-size:18px;padding:10px 26px;flex:1 1 220px}
 .btn:disabled{opacity:.35;cursor:default}
 
@@ -147,6 +148,7 @@ footer p{margin:0}
 <header class="band"><div class="wrap">
  <h1>BIM MCP 安裝教學：讓 Claude 直接操作 Revit 2027</h1>
  <p class="sub">跟著圖一步一步按，大約 10 分鐘。橘色框框閃的地方，就是你要按的地方。</p>
+ <a class="dl" href="https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip">↓ 下載安裝包 <small>BIM-MCP_R2027_Setup.zip · 約 76 MB</small></a>
  <div class="meter" aria-hidden="true"><i id="bar"></i></div>
 </div></header>
 
@@ -187,9 +189,10 @@ const S=[
  pic:`<div class="tiles" id="tiles">
   <button class="tile" data-k="rv"><span class="ico rv">R</span><span><b>Revit 2027</b><small>電腦裡已經裝好（2027.4 也可以）</small></span><i class="ck">✓</i></button>
   <button class="tile" data-k="cl"><span class="ico cl">C</span><span><b>Claude 桌面版</b><small>已經安裝，而且有登入帳號</small></span><i class="ck">✓</i></button>
-  <button class="tile" data-k="zp"><span class="ico zp">ZIP</span><span><b>安裝包 zip 檔</b><small>BIM-MCP_R2027_組員安裝包_20261125.zip</small></span><i class="ck">✓</i></button>
+  <button class="tile" data-k="zp"><span class="ico zp">ZIP</span><span><b>安裝包 zip 檔</b><small>BIM-MCP_R2027_Setup.zip</small></span><i class="ck">✓</i></button>
  </div>`,
  body:`<ol class="plain"><li>左邊三項都有了，就點一下打勾。</li><li>不用另外裝 .NET 或 Python，安裝包裡都有。</li></ol>
+ <p class="note"><b>還沒有安裝包？</b>按這裡下載，存到「下載」資料夾就好：<br><a class="dl" style="font-size:16px;margin-top:8px" href="https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip">↓ 下載 BIM-MCP_R2027_Setup.zip</a></p>
  <p class="note"><b>還沒有 Claude 桌面版？</b>請先找 BIM 組協助安裝並登入，再回來這一頁。</p>`},
 
 {r:'關 Revit',t:'把所有 Revit 都關掉',
@@ -209,10 +212,10 @@ const S=[
 {r:'解壓縮',t:'把安裝包解壓縮',
  pic:`<div class="duo">
   <div><p class="cap">① 在 zip 上按右鍵</p><div class="win">${winbar('<span class="ico fd sm"></span>','下載')}
-   <div class="rows" style="padding:6px 0 10px"><div class="row sel"><span class="ico zp sm">Z</span><span>BIM-MCP_R2027_組員安裝包_20261125.zip</span></div><div class="row"><span class="ico tx sm">PDF</span><span>其他檔案.pdf</span></div>
+   <div class="rows" style="padding:6px 0 10px"><div class="row sel"><span class="ico zp sm">Z</span><span>BIM-MCP_R2027_Setup.zip</span></div><div class="row"><span class="ico tx sm">PDF</span><span>其他檔案.pdf</span></div>
    <div class="menu" style="margin:2px 0 0 36px"><div>開啟</div><div class="hot">全部解壓縮…${N(1)}</div><div>複製</div><div class="sep"></div><div>內容</div></div></div></div></div>
   <div><p class="cap">② 按「解壓縮」</p><div class="win"><div class="bar"><span class="t">解壓縮 (壓縮的) 資料夾</span></div>
-   <div style="padding:14px"><p style="margin:0 0 6px">檔案會解壓縮至這個資料夾：</p><div style="border:1px solid #b6bcc6;border-radius:4px;padding:5px 8px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">C:\\Users\\你的帳號\\Downloads\\BIM-MCP_R2027_組員安裝包_20261125</div>
+   <div style="padding:14px"><p style="margin:0 0 6px">檔案會解壓縮至這個資料夾：</p><div style="border:1px solid #b6bcc6;border-radius:4px;padding:5px 8px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">C:\\Users\\你的帳號\\Downloads\\BIM-MCP_R2027_Setup</div>
    <p style="margin:10px 0 16px">☑ 完成時顯示解壓縮的檔案</p><div style="text-align:right;display:flex;gap:8px;justify-content:flex-end"><span class="btnw pri hot">解壓縮${N(2)}</span><span class="btnw">取消</span></div></div></div></div>
  </div>`,
  body:`<ol><li>在 zip 檔上按<b>滑鼠右鍵</b> →「<b>全部解壓縮…</b>」。</li><li>直接按「<b>解壓縮</b>」，位置不用改。</li></ol>
@@ -221,7 +224,7 @@ const S=[
 
 {r:'執行安裝',t:'雙擊 INSTALL.cmd',
  pic:`<div class="duo">
-  <div><p class="cap">解壓出來的資料夾</p><div class="win">${winbar('<span class="ico fd sm"></span>','BIM-MCP_R2027_組員安裝包_20261125')}
+  <div><p class="cap">解壓出來的資料夾</p><div class="win">${winbar('<span class="ico fd sm"></span>','BIM-MCP_R2027_Setup')}
    <div class="rows" style="padding:6px 0 8px">
     <div class="row"><span class="ico fd sm"></span><span>addin</span><span class="ty">檔案資料夾</span></div>
     <div class="row"><span class="ico fd sm"></span><span>server</span><span class="ty">檔案資料夾</span></div>
@@ -235,7 +238,7 @@ const S=[
   <div><p class="cap">如果跳出這個藍色視窗</p><div class="ss"><h4>Windows 已保護您的電腦</h4><p style="margin:0">Microsoft Defender SmartScreen 已防止某個無法辨識的應用程式啟動…</p>
    <u class="hot">其他資訊${N(1)}</u><div class="end"><span class="btnw hot">仍要執行${N(2)}</span></div></div></div>
  </div>`,
- body:`<ol><li>打開剛剛解壓出來的資料夾。如果裡面只有<b>一個同名資料夾</b>，再點進去一層。</li><li>找到 <b>INSTALL.cmd</b>，滑鼠左鍵<b>點兩下</b>。</li></ol>
+ body:`<ol><li>打開剛剛解壓出來的資料夾。如果裡面只有<b>一個資料夾</b>，再點進去一層。</li><li>找到 <b>INSTALL.cmd</b>，滑鼠左鍵<b>點兩下</b>。</li></ol>
  <p class="note"><b>只看到 INSTALL、沒有 .cmd？</b>那是 Windows 把副檔名藏起來了。找類型寫「Windows 命令指令碼」的那個。</p>
  <p class="note warn"><b>跳出藍色警告？</b>按「其他資訊」→「仍要執行」。這是公司 BIM 組自己做的工具，可以放心。</p>`},
 

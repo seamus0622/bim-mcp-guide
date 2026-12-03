@@ -58,6 +58,13 @@ h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:0 0 6px;font-weight:9
 .copy button,.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 16px;font-size:15px}
 .nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .dl{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:10px;padding:10px 20px;min-height:48px}.dl small{font-weight:400;font-size:14px;opacity:.9}.dl:hover{filter:brightness(1.08)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin-top:20px}
+.way{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.way.fast{border:2px solid var(--acc);background:var(--accs)}
+.way .wk{margin:0;font-size:14px;font-weight:700;color:var(--acc)}.way .wk.b{color:var(--blue)}
+.way h3{margin:2px 0 10px;font-size:22px;line-height:1.25}
+.way .sm{margin:8px 0 0;font-size:15px}.way .mut{color:var(--mut)}
+.way .copy{background:var(--bg);margin-top:0}.way .dl{margin-top:0}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;font-size:18px;padding:10px 26px;flex:1 1 220px}
 .btn:disabled{opacity:.35;cursor:default}
 
@@ -147,8 +154,23 @@ footer p{margin:0}
 <body>
 <header class="band"><div class="wrap">
  <h1>BIM MCP 安裝教學：讓 Claude 直接操作 Revit 2027</h1>
- <p class="sub">跟著圖一步一步按，大約 10 分鐘。橘色框框閃的地方，就是你要按的地方。</p>
- <a class="dl" href="https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip">↓ 下載安裝包 <small>BIM-MCP_R2027_Setup.zip · 約 76 MB</small></a>
+ <p class="sub">兩種方法選一種：交給你的 Claude 幫你裝，或自己看圖一步一步按（橘色框框閃的地方就是要按的地方）。</p>
+ <div class="ways">
+  <section class="way fast">
+   <p class="wk">方法一 · 最快</p>
+   <h3>把這句話貼給你的 Claude</h3>
+   <div class="copy"><span>請幫我安裝 BIM MCP：https://github.com/seamus0622/bim-mcp-guide ，照 README 裡「給 Claude 的安裝步驟」做。</span><button data-copy="請幫我安裝 BIM MCP：https://github.com/seamus0622/bim-mcp-guide ，照 README 裡「給 Claude 的安裝步驟」做。">複製</button></div>
+   <p class="sm">Claude 問「允許執行嗎？」按<b>允許</b>。裝完照它說的做 3 件事：完全結束 Claude 再打開 → Revit 按 Always Load → 跟 Claude 說「用 bim_health 檢查 Revit」。</p>
+   <p class="sm mut">需要 Claude 桌面版，而且 Claude 能在你的電腦上執行指令。Claude 說沒辦法的話，改用方法二。</p>
+  </section>
+  <section class="way">
+   <p class="wk b">方法二 · 看圖自己裝</p>
+   <h3>下載安裝包，跟著下面的圖一步一步按</h3>
+   <a class="dl" href="https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip">↓ 下載安裝包 <small>BIM-MCP_R2027_Setup.zip · 約 76 MB</small></a>
+   <p class="sm"><button class="go" data-step="0">從第 0 步開始看圖 ↓</button></p>
+   <p class="sm mut">方法一裝完後，也可以從第 6 步開始看圖對照。</p>
+  </section>
+ </div>
  <div class="meter" aria-hidden="true"><i id="bar"></i></div>
 </div></header>
 

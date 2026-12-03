@@ -221,7 +221,7 @@ footer p{margin:0}
 </div>
 
 <footer class="band"><div class="wrap">
- <p id="ver">安裝包：Revit 2027（外掛 3.0.1）· Revit 2024（BIM MCP 1.0.1，外掛 3.0.1）· AutoCAD MCP 豐譽版（2026-12-03）· 維護：豐譽營造 BIM 組</p>
+ <p id="ver">安裝包：Revit 2027（外掛 3.0.1）· Revit 2024（BIM MCP 1.0.1，外掛 3.0.1）· AutoCAD MCP 豐譽版 · 安裝程式 2026-12-03 更新（自動找磁碟、同時設定 Claude／GPT／Gemini）· 維護：豐譽營造 BIM 組</p>
  <p>畫面為示意圖，實際按鈕文字可能因 Windows、軟體語言版本略有不同。有問題請找 BIM 組。</p>
 </div></footer>
 
@@ -238,28 +238,27 @@ const ico=(cls,t,sm)=>`<span class="ico ${cls}${sm?' sm':''}">${t}</span>`;
 
 /* ---------- 軟體與 AI ---------- */
 const P={
- r2027:{sw:'revit',name:'Revit 2027',short:'2027',ic:['rv','R'],zip:'BIM-MCP_R2027_Setup.zip',mb:'76',doc:'revit-2027',
+ r2027:{sw:'revit',name:'Revit 2027',short:'2027',ic:['rv','R'],zip:'BIM-MCP_R2027_Setup.zip',mb:'82',doc:'revit-2027',
   inst:'INSTALL.cmd',folder:'BIM-MCP_R2027_組員安裝包_20261125',files:[['fd','addin'],['fd','server'],['cm','INSTALL.cmd',1],['tx','install.ps1'],['cm','UNINSTALL.cmd'],['tx','uninstall.ps1'],['tx','版本.txt'],['tx','請先看我.txt']],
-  where:'跟 Revit 2027 同一個磁碟（例如 D:\\BIM-MCP）',auto:['claude'],test:'用 bim_health 檢查 Revit',app:'Revit',
-  con:[['g','BIM MCP － Revit 2027 外掛＋MCP 伺服器 安裝'],['',''],['c','[1/6] 檢查環境'],['g','  安裝位置：D:\\BIM-MCP'],['c','[2/6] 複製 Revit 2027 外掛'],['g','  D:\\BIM-MCP\\2027\\BIM-MCP'],['c','[3/6] 複製 MCP 伺服器（bim-mcp.exe＋engine）'],['g','  D:\\BIM-MCP\\server'],['c','[4/6] 寫入 Revit 2027 外掛清單（.addin）'],['g','  …\\Revit\\Addins\\2027\\BIM-MCP.addin'],['c','[5/6] 把 bim-mcp 加到 Claude 桌面版'],['g','  已寫入 …\\Claude\\claude_desktop_config.json'],['c','[6/6] Claude Code（有裝才設定）'],['g','  沒有裝 Claude Code，略過'],['',''],['g','安裝完成。接下來：'],['','  1. 完全結束 Claude，再重新開啟。'],['','  2. 開啟 Revit 2027，選「Always Load」…']],
-  steps:'[1/6] 到 [6/6]'},
- r2024:{sw:'revit',name:'Revit 2024',short:'2024',ic:['rv','R'],zip:'BIM-MCP_R2024_Setup.zip',mb:'78',doc:'revit-2024',
+  where:'跟 Revit 2027 同一個磁碟（例如 D:\\BIM-MCP）',auto:['claude','codex','gemini'],test:'用 bim_health 檢查 Revit',app:'Revit',
+  con:[['g','BIM MCP － Revit 2027 外掛＋MCP 伺服器 安裝'],['',''],['c','[1/7] 檢查環境'],['g','  安裝位置：D:\\BIM-MCP'],['c','[2/7] 複製 Revit 2027 外掛'],['g','  D:\\BIM-MCP\\2027\\BIM-MCP'],['c','[3/7] 複製 MCP 伺服器（bim-mcp.exe＋engine）'],['g','  D:\\BIM-MCP\\server'],['c','[4/7] 寫入 Revit 2027 外掛清單（.addin）'],['g','  …\\Revit\\Addins\\2027\\BIM-MCP.addin'],['c','[5/7] 把 bim-mcp 加到 Claude 桌面版'],['g','  已寫入 …\\Claude\\claude_desktop_config.json'],['c','[6/7] Claude Code（有裝才設定）'],['g','  沒有裝 Claude Code，略過'],['c','[7/7] GPT（ChatGPT 桌面版／Codex）和 Gemini CLI'],['g','  GPT（ChatGPT 桌面版／Codex）：已寫入 …\\.codex\\config.toml'],['g','  Gemini CLI：已寫入 …\\.gemini\\settings.json'],['',''],['g','安裝完成。接下來：'],['','  1. 完全結束你用的 AI 再重新開啟…'],['','  2. 開啟 Revit 2027，選「Always Load」…']],
+  steps:'[1/7] 到 [7/7]'},
+ r2024:{sw:'revit',name:'Revit 2024',short:'2024',ic:['rv','R'],zip:'BIM-MCP_R2024_Setup.zip',mb:'80',doc:'revit-2024',
   inst:'安裝.cmd',folder:'BIM-MCP-1.0.1',files:[['fd','app'],['fd','revit-addin'],['fd','tools'],['cm','安裝.cmd',1],['cm','移除.cmd'],['tx','說明.txt']],
-  where:'C 槽（Revit 2024 必須裝在 C:\\Program Files\\Autodesk\\Revit 2024）',auto:['claude','codex'],test:'用 bim_health 檢查 Revit 連線',app:'Revit',
-  con:[['c','BIM MCP 1.0.1 安裝程式'],['','安裝來源：…\\BIM-MCP-1.0.1'],['',''],['c','[1/5] 安裝主程式到 …\\AppData\\Local\\Programs\\BIM-MCP'],['','  完成'],['c','[2/5] 安裝 Revit 2024 外掛'],['','  完成：…\\Revit\\Addins\\2024\\BIM-MCP'],['c','[3/5] 註冊到 Codex'],['y','  未偵測到 Codex，略過。'],['c','[4/5] 註冊到 Claude Code'],['y','  未偵測到 Claude Code，略過。'],['c','[5/5] 註冊到 Claude Desktop'],['','  完成：…\\Claude\\claude_desktop_config.json（原檔已備份）'],['c','驗證 BIM MCP…'],['g','  BIM MCP 正常：XX 個工具'],['g','安裝完成。']],
+  where:'跟 Revit 2024 同一個磁碟（例如 D:\\BIM-MCP\\2024）',auto:['claude','codex','gemini'],test:'用 bim_health 檢查 Revit 連線',app:'Revit',
+  con:[['c','BIM MCP 1.0.1 安裝程式'],['','安裝來源：…\\BIM-MCP-1.0.1'],['','安裝位置：D:\\BIM-MCP（跟 Revit 2024 同一個磁碟）'],['',''],['c','[1/5] 安裝主程式到 D:\\BIM-MCP\\2024\\server'],['','  完成'],['c','[2/5] 安裝 Revit 2024 外掛'],['','  完成：D:\\BIM-MCP\\2024\\BIM-MCP'],['c','[3/5] 註冊到 GPT（ChatGPT 桌面版／Codex）和 Gemini CLI'],['g','  GPT（ChatGPT 桌面版／Codex）：已寫入 …\\.codex\\config.toml'],['g','  Gemini CLI：已寫入 …\\.gemini\\settings.json'],['c','[4/5] 註冊到 Claude Code'],['y','  未偵測到 Claude Code，略過。'],['c','[5/5] 註冊到 Claude Desktop'],['','  完成：…\\Claude\\claude_desktop_config.json（原檔已備份）'],['c','驗證 BIM MCP…'],['g','  BIM MCP 正常：XX 個工具'],['g','安裝完成。']],
   steps:'[1/5] 到 [5/5]，再驗證一次'},
- acad:{sw:'autocad',name:'AutoCAD',short:'2024 以上',ic:['ac','A'],zip:'AutoCAD-MCP_Setup.zip',mb:'58',doc:'autocad',
+ acad:{sw:'autocad',name:'AutoCAD',short:'2024 以上',ic:['ac','A'],zip:'AutoCAD-MCP_Setup.zip',mb:'59',doc:'autocad',
   inst:'INSTALL.cmd',folder:'AutoCAD-MCP_豐譽版',files:[['fd','runtime'],['cm','INSTALL.cmd',1],['tx','install.ps1'],['cm','UNINSTALL.cmd'],['tx','uninstall.ps1'],['tx','版本.txt'],['tx','請先看我.txt']],
-  where:'跟 AutoCAD 同一個磁碟（例如 D:\\AutoCAD-MCP）',auto:['claude'],test:'AutoCAD 連上了嗎？',app:'AutoCAD',
-  con:[['g','豐譽營造 BIM 組 － AutoCAD MCP 安裝（離線版）'],['',''],['c','[1/5] 檢查環境'],['g','  安裝位置：D:\\AutoCAD-MCP'],['c','[2/5] 複製 AutoCAD MCP 執行環境（約 1 分鐘）'],['g','  D:\\AutoCAD-MCP\\python'],['c','[3/5] 建立工作資料夾'],['g','  …\\Documents\\AutoCAD-MCP（要處理的圖請複製到這裡）'],['c','[4/5] 把 autocad 加到 Claude 桌面版'],['g','  已寫入 …\\Claude\\claude_desktop_config.json'],['c','[5/5] 自我檢查'],['g','  元件檢查正常'],['y','  目前沒有開 AutoCAD（正常，測試前再打開就好）'],['',''],['g','安裝完成。接下來：'],['','  1. 打開 Claude。'],['','  2. 打開 AutoCAD 和一張圖…']],
-  steps:'[1/5] 到 [5/5]'}
+  where:'跟 AutoCAD 同一個磁碟（例如 D:\\AutoCAD-MCP）',auto:['claude','codex','gemini'],test:'AutoCAD 連上了嗎？',app:'AutoCAD',
+  con:[['g','豐譽營造 BIM 組 － AutoCAD MCP 安裝（離線版）'],['',''],['c','[1/6] 檢查環境'],['g','  安裝位置：D:\\AutoCAD-MCP'],['c','[2/6] 複製 AutoCAD MCP 執行環境（約 1 分鐘）'],['g','  D:\\AutoCAD-MCP\\python'],['c','[3/6] 建立工作資料夾'],['g','  …\\Documents\\AutoCAD-MCP（要處理的圖請複製到這裡）'],['c','[4/6] 把 autocad 加到 Claude 桌面版'],['g','  已寫入 …\\Claude\\claude_desktop_config.json'],['c','[5/6] 把 autocad 加到 GPT 和 Gemini'],['g','  GPT：已寫入 …\\.codex\\config.toml'],['g','  Gemini CLI：已寫入 …\\.gemini\\settings.json'],['c','[6/6] 自我檢查'],['g','  元件檢查正常'],['y','  目前沒有開 AutoCAD（正常，測試前再打開就好）'],['',''],['g','安裝完成。接下來：'],['','  1. 打開你用的 AI。'],['','  2. 打開 AutoCAD 和一張圖…']],
+  steps:'[1/6] 到 [6/6]'}
 };
 const A={
  claude:{name:'Claude',app:'Claude 桌面版',ic:['cl','C'],need:'Claude 桌面版已安裝並登入',no:'claude.ai 網頁版不行'},
  codex:{name:'GPT',app:'ChatGPT 桌面版／Codex',ic:['gp','GPT'],need:'ChatGPT 桌面版、Codex app 或 Codex CLI 已安裝並登入',no:'ChatGPT 網頁版、手機 App 不行'},
  gemini:{name:'Gemini',app:'Gemini CLI',ic:['gm','Ge'],need:'Gemini CLI 已安裝並登入',no:'Gemini 網頁版、手機 App 不行'}
 };
-const regCmd=(ai,prod)=>`powershell -NoProfile -ExecutionPolicy Bypass -Command "$f=Join-Path $env:TEMP 'register-ai.ps1'; curl.exe -sL -o $f ${SITE}/tools/register-ai.ps1; & $f -Ai ${ai} -Product ${prod}; pause"`;
 const ask=(p)=>`請幫我安裝${p.sw==='revit'?` ${p.name} 的 BIM MCP`:' AutoCAD MCP'}：${REPO}/blob/main/install/${p.doc}.md ，照裡面的步驟做。`;
 
 /* ---------- 示意畫面 ---------- */
@@ -299,10 +298,9 @@ function chatPic(p,ai){
 /* ---------- 步驟 ---------- */
 function steps(pk,ai){
  const p=P[pk],a=A[ai],S=[],rv=p.sw==='revit';
- const reg=!p.auto.includes(ai)||ai==='codex';
  S.push({k:'prep',r:'準備',t:'開始前，先確認這 3 件事',
   pic:`<div class="tiles">
-   <button class="tile" data-k="${pk}-sw">${ico(p.ic[0],p.ic[1])}<span><b>${rv?p.name:'AutoCAD 2024 以上完整版'}</b><small>${rv?(pk==='r2024'?'裝在 C:\\Program Files\\Autodesk\\Revit 2024':'電腦裡已經裝好'):'LT 版不能用'}</small></span><i class="ck">✓</i></button>
+   <button class="tile" data-k="${pk}-sw">${ico(p.ic[0],p.ic[1])}<span><b>${rv?p.name:'AutoCAD 2024 以上完整版'}</b><small>${rv?'電腦裡已經裝好':'LT 版不能用'}</small></span><i class="ck">✓</i></button>
    <button class="tile" data-k="${ai}-app">${ico(a.ic[0],a.ic[1])}<span><b>${a.app}</b><small>${a.need}</small></span><i class="ck">✓</i></button>
    <button class="tile" data-k="${pk}-zip">${ico('zp','ZIP')}<span><b>安裝包 zip 檔</b><small>${p.zip}</small></span><i class="ck">✓</i></button></div>`,
   body:`<ol class="plain"><li>左邊三項都有了，就點一下打勾。</li><li>會裝到：<b>${p.where}</b>。</li><li>不用另外裝 .NET 或 Python，安裝包裡都有。</li></ol>
@@ -326,9 +324,7 @@ function steps(pk,ai){
    <div style="padding:14px"><p style="margin:0 0 6px">檔案會解壓縮至這個資料夾：</p><div style="border:1px solid #b6bcc6;border-radius:4px;padding:5px 8px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">C:\\Users\\你的帳號\\Downloads\\${p.zip.replace('.zip','')}</div>
    <p style="margin:10px 0 16px">☑ 完成時顯示解壓縮的檔案</p><div style="display:flex;gap:8px;justify-content:flex-end"><span class="btnw pri hot">解壓縮${N(2)}</span><span class="btnw">取消</span></div></div></div></div></div>`,
   body:`<ol><li>在 zip 檔上按<b>滑鼠右鍵</b> →「<b>全部解壓縮…</b>」。</li><li>直接按「<b>解壓縮</b>」，位置不用改。</li></ol><p class="note"><b>右鍵選單找不到？</b>Windows 11 請先按「顯示其他選項」。</p><p class="note warn"><b>不要</b>雙擊 zip 進去直接執行裡面的檔案，一定要先解壓縮。</p>`});
- const driveNote=pk==='r2024'
-  ?`<p class="note warn"><b>Revit 2024 要裝在 C 槽！</b>這版安裝程式只認 <strong>C:\\Program Files\\Autodesk\\Revit 2024</strong>，主程式也會自動裝在 C 槽。Revit 2024 不在這裡的話會安裝失敗，請找 BIM 組。</p>`
-  :`<p class="note warn"><b>先確認 ${p.app} 在哪個槽！</b>要跟 ${p.app} 同一個磁碟。在桌面的 ${p.app} 捷徑按右鍵 →「開啟檔案位置」，看網址列開頭：<br>・<strong>D:</strong> 開頭，或電腦根本沒有 D 槽 → 直接雙擊 ${p.inst}<br>・其他（例如 C: 但電腦有 D 槽）→ <button class="go" data-go="faq">看下面「${p.app} 不是裝在 D 槽」</button></p>`;
+ const driveNote=`<p class="note"><b>裝在哪裡不用選。</b>安裝程式會自動找到 ${pk==='acad'?'AutoCAD':p.name} 裝在哪個磁碟，裝在同一個磁碟。</p>`;
  S.push({k:'run',r:'執行安裝',t:`雙擊 ${p.inst}`,
   pic:`<div class="duo"><div><p class="cap">解壓出來的資料夾</p>${listWin(p)}</div><div><p class="cap">如果跳出這個藍色視窗</p>${smartscreen}</div></div>`,
   body:`<ol><li>打開剛剛解壓出來的資料夾。如果裡面只有<b>一個資料夾</b>（${p.folder}），再點進去一層。</li><li>找到 <b>${p.inst}</b>，滑鼠左鍵<b>點兩下</b>。</li></ol>${driveNote}
@@ -338,13 +334,6 @@ function steps(pk,ai){
   body:`<ol><li>畫面會從 <b>${p.steps}</b>，稍等一下，什麼都不用按。</li><li>看到綠字「<b>安裝完成</b>」。</li><li>按鍵盤<b>任意一個鍵</b>，視窗就會關掉。</li></ol>
   <p class="note">會裝到：<strong>${p.where}</strong>。</p>
   <p class="note warn"><b>出現紅字「安裝失敗」？</b><button class="go" data-go="faq">看下面「卡住了？」</button>，照紅字的內容處理。</p>`});
- if(reg) S.push({k:'reg',r:`加到 ${a.name}`,t:`把工具加到 ${a.name}`,
-  pic:`<div class="win run"><div class="bar"><span class="t">執行</span><span class="ctl"><i>✕</i></span></div><div style="padding:14px">
-   <p style="margin:0">輸入程式、資料夾、文件或網際網路資源的名稱，Windows 會自動開啟。</p>
-   <div class="in"><span>開啟(O)：</span><div class="hot"><span class="cut">powershell -NoProfile -ExecutionPolicy Bypass -Command "…</span>${N(1)}</div></div>
-   <div style="display:flex;gap:8px;justify-content:flex-end"><span class="btnw pri hot">確定${N(2)}</span><span class="btnw">取消</span><span class="btnw">瀏覽(B)…</span></div></div></div>`,
-  body:`<ol><li>按鍵盤 <span class="k">⊞ Windows</span> ＋ <span class="k">R</span>，跳出「執行」視窗。</li><li>按下面的「複製」，在「開啟」欄位按 <span class="k">Ctrl</span>＋<span class="k">V</span> 貼上，按<b>確定</b>：${copyBox(regCmd(ai,rv?'revit':'autocad'))}</li><li>藍色視窗出現綠字「<b>完成！</b>」，按 Enter 關掉。</li></ol>
-  <p class="note"><b>為什麼要多這一步？</b>${pk==='r2024'&&ai==='codex'?'安裝程式只有在電腦有 codex 指令時才會設定 GPT，ChatGPT 桌面版的人要靠這一步。再做一次也沒關係。':`BIM 組的安裝程式只會自動設定${p.auto.map(x=>A[x].name).join('、')}，${a.name} 要另外加。`}原本的設定檔會先備份。</p>`});
  S.push({k:'openAi',r:`開 ${a.name}`,t:`重新打開 ${a.app}`,
   pic:ai==='claude'?startMenu('Claude',`${ico('cl','C')}<span><b>Claude</b><br><small style="color:#666">應用程式</small></span>`)
    :ai==='codex'?startMenu('ChatGPT',`${ico('gp','GPT')}<span><b>ChatGPT</b><br><small style="color:#666">應用程式（或 Codex）</small></span>`)
@@ -384,27 +373,26 @@ const F=[
  {p:['r2027'],q:'紅字：請先把 zip「全部解壓縮」到一個資料夾',a:'你是直接在 zip 裡面點兩下執行的。先右鍵 → 全部解壓縮，再到解壓出來的資料夾裡執行。',s:'unzip'},
  {p:['r2027','r2024'],q:'紅字：安裝包不完整',a:'檔案可能沒解壓完整，或被防毒軟體刪掉了。刪掉解壓的資料夾重新解壓縮一次；還是不行就找 BIM 組。',s:'unzip'},
  {p:['r2027'],q:'黃字：找不到 Revit 2027 的安裝痕跡',a:'安裝會繼續跑完，不用緊張。但請確認這台電腦真的有裝 Revit 2027，沒有的話外掛不會出現。'},
- {p:['r2027'],q:'Revit 不是裝在 D 槽',a:`<p>BIM MCP 要跟 Revit 裝在同一個磁碟，但 INSTALL.cmd 預設裝 D 槽。請改用指令指定位置：</p><p>1. 打開解壓出來、有 INSTALL.cmd 的那個資料夾，在上方網址列輸入 <b>cmd</b> 按 Enter。</p><p>2. 在跳出的黑色視窗貼上下面這行按 Enter（Revit 在 C 槽就照貼；在其他槽就把 C 換成那個槽的字母）：</p>${copyBox('INSTALL.cmd -InstallRoot "C:\\BIM-MCP"')}<p>或直接用上面的方法一交給 AI，它會自動找 Revit 所在的磁碟。</p>`,s:'run'},
- {p:['r2024'],q:'紅字：找不到 Revit 2024（C:\\Program Files\\Autodesk\\Revit 2024）',a:'這版安裝程式只支援裝在 C:\\Program Files\\Autodesk\\Revit 2024 的 Revit 2024。你的 Revit 2024 裝在別的地方，或根本沒裝，請找 BIM 組。'},
+ {p:['r2024'],q:'紅字：找不到 Revit 2024',a:'安裝程式找不到這台電腦的 Revit 2024。請確認有裝 Revit 2024；確定有裝還是出現這個訊息，請找 BIM 組。'},
  {p:['r2024'],q:'紅字：Revit 正在執行，請先關閉 Revit 再安裝',a:'還有 Revit 沒關（2024、2027 都要關）。全部關掉後，再雙擊「安裝.cmd」一次。',s:'closeSw'},
  {p:['r2024'],q:'紅字：BIM MCP 正在被使用（通常是 Codex／Claude 開著）',a:'電腦上已經有 BIM MCP 在跑（可能之前裝過 2027 版）。把 Claude、ChatGPT／Codex、Gemini 都完全關掉，再執行一次。',s:'closeAi'},
- {p:['r2024'],q:'紅字：MCP 啟動驗證失敗',a:'BIM MCP 裝好了但啟動不了，通常是防毒軟體擋住。請找 IT 或 BIM 組放行 <code>%LOCALAPPDATA%\\Programs\\BIM-MCP</code>。安裝紀錄在 <code>%LOCALAPPDATA%\\BIM-MCP\\logs</code>，找 BIM 組時一起附上。'},
+ {p:['r2024'],q:'紅字：MCP 啟動驗證失敗',a:'BIM MCP 裝好了但啟動不了，通常是防毒軟體擋住。請找 IT 或 BIM 組放行 <code>BIM-MCP\\2024\\server</code> 資料夾（跟 Revit 2024 同一個磁碟）。安裝紀錄在 <code>%LOCALAPPDATA%\\BIM-MCP\\logs</code>，找 BIM 組時一起附上。'},
  {p:['r2024'],q:'AI 說連不到 Revit',a:'確認 Revit 2024 已經打開一個專案，而且沒有停在任何指令或編輯模式（在 Revit 按兩次 Esc），再叫 AI 試一次。'},
  {p:['r2027','r2024'],q:'Revit 沒有 BIM MCP 頁籤',a:'<p>1. 確認開的版本對（2027 或 2024）。</p><p>2. 開 Revit 時有沒有選「Always Load」？按錯就關掉 Revit 重開再選一次。</p><p>3. 還是沒有：重新執行一次安裝程式。</p>',s:'openSw'},
- {p:['r2027','r2024'],q:'同時有 Revit 2024 和 2027',a:`兩個版本可以都裝，會共用同一個 BIM MCP。同時開著兩個 Revit 時，先跟 AI 說：${copyBox('執行 bim_target year=2027')}（要操作 2024 就改成 2024）。注意：用「移除.cmd」解除安裝 2024 版時，會把 AI 裡的 bim-mcp 設定整個拿掉，2027 版要重新執行一次 INSTALL.cmd。`},
+ {p:['r2027','r2024'],q:'同時有 Revit 2024 和 2027',a:`兩個版本可以都裝，會共用同一個 BIM MCP。同時開著兩個 Revit 時，先跟 AI 說：${copyBox('執行 bim_target year=2027')}（要操作 2024 就改成 2024）。解除安裝其中一個版本後，如果另一個版本在 AI 裡的工具不見了，重新執行那個版本的安裝程式就好。`},
  {p:['acad'],q:'紅字：Claude 還開著',a:'AutoCAD 安裝程式在 Claude 開著時不會安裝（就算你用的是 GPT 或 Gemini 也一樣）。從右下角 ^ → Claude 圖示按右鍵 → 結束，再執行一次 INSTALL.cmd。',s:'closeAi'},
  {p:['acad'],q:'紅字：AutoCAD MCP 伺服器正在執行',a:'之前裝過，舊的還在背景跑。把 Claude、ChatGPT／Codex、Gemini 都完全關掉，再執行一次。',s:'closeAi'},
  {p:['acad'],q:'紅字：請先把 zip「全部解壓縮」／安裝包不完整',a:'先右鍵 → 全部解壓縮，再到解壓出來的資料夾裡執行。還是不行就刪掉資料夾重新解壓縮；再不行找 BIM 組。',s:'unzip'},
  {p:['acad'],q:'紅字：執行環境無法啟動',a:'通常是防毒軟體擋住，請找 IT 或 BIM 組放行 AutoCAD-MCP 資料夾（例如 D:\\AutoCAD-MCP）。'},
  {p:['acad'],q:'黃字：找不到 AutoCAD 的安裝紀錄',a:'安裝會繼續，但請確認這台電腦有 AutoCAD 完整版。LT 版不能用。'},
- {p:['acad'],q:'AutoCAD 不是裝在 D 槽',a:`<p>AutoCAD MCP 要跟 AutoCAD 裝在同一個磁碟，但 INSTALL.cmd 預設裝 D 槽。請改用指令指定位置：</p><p>1. 打開解壓出來、有 INSTALL.cmd 的那個資料夾，在上方網址列輸入 <b>cmd</b> 按 Enter。</p><p>2. 貼上下面這行按 Enter（AutoCAD 在其他槽就把 C 換成那個槽的字母）：</p>${copyBox('INSTALL.cmd -InstallRoot "C:\\AutoCAD-MCP"')}`,s:'run'},
  {p:['acad'],q:'AI 說不能開那張圖',a:'為了安全，AI 只能開「文件 › AutoCAD-MCP」資料夾裡的圖。先把圖複製進去再叫它開。',s:'openSw'},
  {p:['acad'],q:'安裝程式說改不了 Claude 設定檔',a:'請找 BIM 組協助手動設定。'},
  {ai:['claude'],q:'Claude 看不到工具',a:'<p>1. 最常見：Claude 沒有<b>完全結束</b>再開。從右下角 ^ → 右鍵 → 結束，再打開一次。</p><p>2. 防毒軟體可能把 MCP 程式隔離了，請找 IT 或 BIM 組。</p>',s:'closeAi'},
- {ai:['codex'],q:'GPT 看不到工具',a:`<p>1. 確認用的是 <b>ChatGPT 桌面版、Codex app 或 Codex CLI</b>；ChatGPT 網頁版和手機 App 不能用。</p><p>2. 把它完全關掉再開（右下角有圖示也要結束）。</p><p>3. 還是沒有：再做一次「加到 GPT」那一步。用 Codex CLI 的人可以輸入 <b>/mcp</b> 看清單。</p>`,s:'reg'},
- {ai:['gemini'],q:'Gemini 看不到工具',a:`<p>1. 確認用的是 <b>Gemini CLI</b>（在終端機輸入 gemini 的那個）；Gemini 網頁版和手機 App 不能用。</p><p>2. 輸入 /quit 關掉，再重新輸入 gemini。輸入 <b>/mcp</b> 可以看清單。</p><p>3. 還是沒有：再做一次「加到 Gemini」那一步。</p>`,s:'reg'},
- {ai:['codex','gemini'],q:'「加到 AI」那一步跳出紅字',a:'<p>「找不到 BIM MCP／AutoCAD MCP」→ 前面的安裝還沒成功，先完成安裝。</p><p>「看不懂 settings.json 的內容」→ Gemini 的設定檔格式有問題，請找 BIM 組。</p><p>藍色視窗一閃就不見 → 可能被公司防毒擋住，請找 IT 或 BIM 組。</p>',s:'reg'},
- {q:'要解除安裝',a:'先關掉 Revit／AutoCAD 和所有 AI 程式，在安裝包資料夾雙擊 <b>UNINSTALL.cmd</b>（Revit 2024 是 <b>移除.cmd</b>）。用 GPT／Gemini 的話，請 AI 幫你把設定裡的 bim-mcp 或 autocad 刪掉。'}
+ {ai:['codex'],q:'GPT 看不到工具',a:`<p>1. 確認用的是 <b>ChatGPT 桌面版、Codex app 或 Codex CLI</b>；ChatGPT 網頁版和手機 App 不能用。</p><p>2. 把它完全關掉再開（右下角有圖示也要結束）。</p><p>3. 還是沒有：重新執行一次安裝程式（會重新寫入設定）。用 Codex CLI 的人可以輸入 <b>/mcp</b> 看清單。</p>`,s:'run'},
+ {ai:['gemini'],q:'Gemini 看不到工具',a:`<p>1. 確認用的是 <b>Gemini CLI</b>（在終端機輸入 gemini 的那個）；Gemini 網頁版和手機 App 不能用。</p><p>2. 輸入 /quit 關掉，再重新輸入 gemini。輸入 <b>/mcp</b> 可以看清單。</p><p>3. 還是沒有：重新執行一次安裝程式（會重新寫入設定）。</p>`,s:'run'},
+ {ai:['codex','gemini'],q:'安裝時出現黃字「注意：GPT／Gemini 的設定沒有寫入」',a:'其他部分都裝好了，只有這個 AI 的設定檔寫不進去（通常是設定檔格式有問題）。請找 BIM 組協助。'},
+ {q:'後來才開始用 GPT 或 Gemini',a:'不用重裝。安裝時已經先把 Claude、GPT、Gemini 的設定都寫好了，之後裝好 AI 打開就能用。看不到工具的話，重新執行一次安裝程式。'},
+ {q:'要解除安裝',a:'先關掉 Revit／AutoCAD 和所有 AI 程式，在安裝包資料夾雙擊 <b>UNINSTALL.cmd</b>（Revit 2024 是 <b>移除.cmd</b>）。Claude、GPT、Gemini 裡的設定會一起移除。'}
 ];
 
 /* ---------- 畫面切換 ---------- */
@@ -436,16 +424,16 @@ function view(){
   card('autocad',ico('ac','A'),'AutoCAD','圖面：開圖、圖層、圖塊、畫圖、另存匯出',`<i>2024 以上完整版</i>`),
   '你要讓 AI 操作哪一套軟體？','選好之後會再問版本和你用的 AI。')}
  if(h==='revit'){crumbs('revit');return pick(1,
-  card('r2027',ico('rv','R'),'Revit 2027','裝在跟 Revit 2027 同一個磁碟',`<i class="g">Claude 自動設定</i><i>GPT、Gemini 多一步</i>`)+
-  card('r2024',ico('rv','R'),'Revit 2024','固定裝在 C 槽（Revit 2024 要在 C:\\Program Files）',`<i class="g">Claude、Codex 自動設定</i><i>Gemini 多一步</i>`)+
+  card('r2027',ico('rv','R'),'Revit 2027','裝在跟 Revit 2027 同一個磁碟',`<i class="g">Claude、GPT、Gemini 都自動設定</i>`)+
+  card('r2024',ico('rv','R'),'Revit 2024','裝在跟 Revit 2024 同一個磁碟',`<i class="g">Claude、GPT、Gemini 都自動設定</i>`)+
   card('',ico('tx','?'),'其他版本','2020 等其他版本準備中，請找 BIM 組','',1),
   '你的 Revit 是哪一版？','不確定的話，打開 Revit 看啟動畫面或標題列的年份。')}
  if(h==='autocad'){crumbs('autocad');return pick(1,
-  card('acad',ico('ac','A'),'AutoCAD 2024 以上','完整版都可以用（BIM 組實測 2024）',`<i class="g">Claude 自動設定</i><i>GPT、Gemini 多一步</i>`)+
+  card('acad',ico('ac','A'),'AutoCAD 2024 以上','完整版都可以用（BIM 組實測 2024）',`<i class="g">Claude、GPT、Gemini 都自動設定</i>`)+
   card('',ico('tx','LT'),'AutoCAD LT','LT 版不支援','',1),
   '你的 AutoCAD 是哪一版？','LT 版不能用；不確定的話，看桌面捷徑的名字有沒有「LT」。')}
  if(P[h]){const p=P[h];crumbs(p.sw,h);return pick(2,
-  Object.keys(A).map(k=>{const a=A[k],au=p.auto.includes(k);return card(`${h}-${k}`,ico(a.ic[0],a.ic[1]),a.name,`${a.app}<br>${a.no}`,h==='r2024'&&k==='codex'?`<i class="g">有 Codex 指令會自動設定</i><i class="o">ChatGPT 桌面版多一步</i>`:au?`<i class="g">安裝程式自動設定</i>`:`<i class="o">裝完多一步設定</i>`)}).join(''),
+  Object.keys(A).map(k=>{const a=A[k],au=p.auto.includes(k);return card(`${h}-${k}`,ico(a.ic[0],a.ic[1]),a.name,`${a.app}<br>${a.no}`,au?`<i class="g">安裝程式自動設定</i>`:`<i class="o">裝完多一步設定</i>`)}).join(''),
   '你平常用哪一個 AI？','AI 要能在你的電腦上執行程式才能用，所以要用桌面版或命令列版本，網頁版不行。')}
  m=h.match(/^(r2027|r2024|acad)-(claude|codex|gemini)(?:-(\d+))?$/);
  if(m){tutorial(m[1],m[2],m[3]?+m[3]:0);return}

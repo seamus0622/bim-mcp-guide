@@ -18,13 +18,13 @@ AI 問「允許執行嗎？」時按允許，最後照它說的做。
 
 ## 安裝包下載（手動安裝用）
 
-| 軟體 | 安裝包 | 裝在哪裡 | 支援的 AI |
-|---|---|---|---|
-| Revit 2027 | [BIM-MCP_R2027_Setup.zip](https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip) | 跟 Revit 2027 同一個磁碟（`X:\BIM-MCP`） | Claude 自動設定；GPT、Gemini 另外加 |
-| Revit 2024 | [BIM-MCP_R2024_Setup.zip](https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2024_Setup.zip) | C 槽（Revit 2024 必須在 `C:\Program Files`） | Claude、Codex 自動設定；Gemini 另外加 |
-| AutoCAD 2024 以上 | [AutoCAD-MCP_Setup.zip](https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/AutoCAD-MCP_Setup.zip) | 跟 AutoCAD 同一個磁碟（`X:\AutoCAD-MCP`） | Claude 自動設定；GPT、Gemini 另外加 |
+| 軟體 | 安裝包 | 裝在哪裡 |
+|---|---|---|
+| Revit 2027 | [BIM-MCP_R2027_Setup.zip](https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip) | 跟 Revit 2027 同一個磁碟（`X:\BIM-MCP`） |
+| Revit 2024 | [BIM-MCP_R2024_Setup.zip](https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2024_Setup.zip) | 跟 Revit 2024 同一個磁碟（`X:\BIM-MCP\2024`） |
+| AutoCAD 2024 以上 | [AutoCAD-MCP_Setup.zip](https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/AutoCAD-MCP_Setup.zip) | 跟 AutoCAD 同一個磁碟（`X:\AutoCAD-MCP`） |
 
-「另外加」用這支小程式：[tools/register-ai.ps1](tools/register-ai.ps1)（圖解教學裡有一鍵複製的指令）。
+三個安裝程式都會**自動找到軟體裝在哪個磁碟**，並且**同時設定 Claude、GPT（ChatGPT 桌面版／Codex）和 Gemini CLI**，不用另外設定。（這是 BIM 組原安裝程式再加上的功能，2026-12-03 更新。）
 
 ---
 

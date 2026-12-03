@@ -7,11 +7,11 @@
 ## 開始前
 
 - 這套只能裝在 **Windows**。如果你沒辦法在使用者的電腦上執行 PowerShell 指令（例如 ChatGPT 網頁版、Gemini 網頁版、claude.ai 網頁聊天），請直接告訴使用者：「我沒辦法在你的電腦上執行安裝，請照這個圖解教學自己裝：https://seamus0622.github.io/bim-mcp-guide/#r2027」，然後停止。
-- 先確認你是哪一種 AI，後面步驟 6、7 會用到：
+- 先確認你是哪一種 AI，最後一步會用到：
   - **Claude**（Claude 桌面版或 Claude Code）
   - **GPT**（ChatGPT 桌面版、Codex app、Codex CLI 或 IDE 擴充）
   - **Gemini**（Gemini CLI）
-- 先用一兩句話跟使用者說你要做什麼：找到 Revit 2027 裝在哪個磁碟 → 確認 Revit 已關閉 → 下載安裝包（約 76 MB）→ 解壓縮 → 執行 BIM 組的安裝程式 →（GPT／Gemini）把工具加到你自己 → 告訴他最後要做的事。
+- 先用一兩句話跟使用者說你要做什麼：找到 Revit 2027 裝在哪個磁碟 → 確認 Revit 已關閉 → 下載安裝包（約 82 MB）→ 解壓縮 → 執行 BIM 組的安裝程式（會同時設定 Claude、GPT、Gemini）→ 告訴他最後要做的事。
 - 規則：
   - **BIM MCP 一律裝在 Revit 2027 所在的磁碟**：`X:\BIM-MCP`，安裝包放在 `X:\BIM-MCP-Setup\R2027`。不要裝到其他位置。
   - **絕對不要強制關閉 Revit**（使用者可能有沒存檔的模型），只能請使用者自己存檔關閉。
@@ -60,7 +60,7 @@ curl.exe -L --fail -o $zip 'https://github.com/seamus0622/bim-mcp-guide/releases
 "{0:N1} MB" -f ((Get-Item $zip).Length / 1MB)
 ```
 
-- 檔案應該大約 76 MB。小於 50 MB 或下載失敗 → 告訴使用者「可能是公司網路擋下載」，請他改用圖解教學手動安裝，然後停止。
+- 檔案應該大約 82 MB。小於 50 MB 或下載失敗 → 告訴使用者「可能是公司網路擋下載」，請他改用圖解教學手動安裝，然後停止。
 - 建立資料夾時出現「拒絕存取」→ 請使用者找 BIM 組，然後停止。
 - 安裝包**不能放在 Windows 暫存資料夾（%TEMP%）**，安裝程式會拒絕從暫存資料夾執行。
 
@@ -86,7 +86,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $installer.FullName -Install
 "結束代碼：$LASTEXITCODE"
 ```
 
-- 會依序印出 `[1/6]` 到 `[6/6]`，最後「安裝完成」，結束代碼 `0` = 成功。
+- 會依序印出 `[1/7]` 到 `[7/7]`，最後「安裝完成」，結束代碼 `0` = 成功。
 - 結束代碼 `1` = 失敗，看「安裝失敗：」後面的原因：
   - **偵測到 Revit 正在執行** → 請使用者存檔關閉所有 Revit，重跑這一步。
   - **BIM MCP 伺服器正在執行** → 這台電腦以前裝過，舊的伺服器還在背景跑。先停掉它（只會中斷 bim 工具的連線，不影響任何檔案），再重跑這一步：
@@ -98,22 +98,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $installer.FullName -Install
     重跑還是一樣的錯誤 → 請使用者把所有 AI 程式（Claude、ChatGPT／Codex）完全關掉再打開，回到這裡重跑這一步。
   - **安裝包不完整，缺少…** → 可能被防毒軟體刪掉，請使用者找 BIM 組。
   - 其他原因 → 把原因原文告訴使用者，請他看圖解教學下方的「卡住了？看這裡」。
-- 安裝程式會自動設定 **Claude 桌面版**和 **Claude Code**。GPT 和 Gemini 要在下一步另外加。
+- 安裝程式會自動設定 **Claude 桌面版**、**Claude Code**、**GPT**（`%USERPROFILE%\.codex\config.toml`）和 **Gemini CLI**（`%USERPROFILE%\.gemini\settings.json`），原設定檔會備份。出現黃字「注意：GPT／Gemini 的設定沒有寫入」→ 其他部分已裝好，請使用者找 BIM 組處理那個設定檔。
 
-## 步驟 6：把工具加到你自己（只有 GPT／Gemini 要做）
-
-- 你是 **Claude** → 跳過這一步。
-- 你是 **GPT（ChatGPT／Codex）**或 **Gemini CLI** → 執行下面指令（`-Ai` 後面填 `codex` 或 `gemini`）：
-
-```powershell
-$f = 'X:\BIM-MCP-Setup\register-ai.ps1'
-curl.exe -L --fail -o $f 'https://seamus0622.github.io/bim-mcp-guide/tools/register-ai.ps1'
-powershell -NoProfile -ExecutionPolicy Bypass -File $f -Ai codex -Product revit
-```
-
-- 最後印出「完成！」就好了。這支程式會把 `bim-mcp` 加到 `%USERPROFILE%\.codex\config.toml`（Codex）或 `%USERPROFILE%\.gemini\settings.json`（Gemini CLI），原檔會先備份。
-
-## 步驟 7：確認裝好了
+## 步驟 6：確認裝好了
 
 ```powershell
 Test-Path 'X:\BIM-MCP\server\bim-mcp.exe'
@@ -122,7 +109,7 @@ Test-Path (Join-Path $env:APPDATA 'Autodesk\Revit\Addins\2027\BIM-MCP.addin')
 
 - 兩個都是 `True` 就成功；有 `False` → 安裝沒完成，請使用者找 BIM 組。
 
-## 步驟 8：告訴使用者最後要做的事
+## 步驟 7：告訴使用者最後要做的事
 
 安裝程式改不了正在執行中的 AI，所以最後這幾步一定要使用者自己做。請用下面這段話（X 換成實際磁碟代號；第 1 點依你是哪種 AI 選一句）：
 
@@ -138,7 +125,7 @@ Test-Path (Join-Path $env:APPDATA 'Autodesk\Revit\Addins\2027\BIM-MCP.addin')
 
 ## 解除安裝（使用者要求時才做）
 
-請使用者先關閉 Revit 和所有 AI 程式，再雙擊 `X:\BIM-MCP-Setup\R2027\pkg` 裡的 **UNINSTALL.cmd**（如果裡面還有一層資料夾就點進去）。用 GPT／Gemini 的話，再把 `config.toml`／`settings.json` 裡的 `bim-mcp` 設定刪掉。
+請使用者先關閉 Revit 和所有 AI 程式，再雙擊 `X:\BIM-MCP-Setup\R2027\pkg` 裡的 **UNINSTALL.cmd**（如果裡面還有一層資料夾就點進去）。Claude、GPT、Gemini 裡的設定會一起移除。
 
 ---
 

@@ -416,8 +416,8 @@ function pick(stage,html,q,hint){
 }
 function view(){
  const h=decodeURIComponent(location.hash.slice(1));
- let m=h.match(/^step-(\d+)$/);if(m)return go('r2027-claude-'+m[1]);
- if(h==='faq')return go('r2027-claude');
+ let m;
+ if(/^step-\d+$/.test(h)||h==='faq'){try{history.replaceState(null,'',location.pathname)}catch(e){}return view()}
  $('h1').textContent='BIM 組 MCP 安裝教學';
  if(!h){crumbs();return pick(0,
   card('revit',ico('rv','R')+'','Revit','BIM 模型：查詢、建立元件、綁參數、衝突檢查',`<i>2027</i><i>2024</i>`)+

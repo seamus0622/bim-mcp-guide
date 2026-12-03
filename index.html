@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIM MCP 安裝教學</title>
+<title>BIM 組 MCP 安裝教學</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -149,195 +149,335 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:0}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.pic{min-height:0}}
 @media(max-width:600px){body{font-size:16px}.txt ol li{font-size:17px}.traypop{right:70px}}
+/* 選擇頁 */
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.crumbs button{min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:4px 14px;font-size:15px}
+.crumbs button b{color:var(--acc)}
+.crumbs .sep{color:var(--mut)}
+.pick{padding-top:6px}
+.pick .q{font-size:clamp(24px,3vw,32px);font-weight:900;margin:0 0 4px}
+.pick .hint{color:var(--mut);margin:0 0 18px}
+.dots{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.dots span{font-size:14px;padding:4px 12px;border-radius:14px;background:var(--soft);color:var(--mut)}
+.dots span.on{background:var(--acc);color:#fff;font-weight:700}
+.dots span.dn{background:var(--blue);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;min-height:160px;transition:border-color .15s,transform .15s}
+.card:hover:not([disabled]){border-color:var(--acc);transform:translateY(-2px)}
+.card .ic{width:52px;height:52px;border-radius:12px;font-size:20px}
+.card b{font-size:24px;line-height:1.2}
+.card small{color:var(--mut);font-size:15px;line-height:1.5}
+.card .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.card .tg i{font-style:normal;font-size:13px;padding:2px 10px;border-radius:12px;background:var(--soft)}
+.card .tg i.g{background:light-dark(#e6f5ec,#173324);color:var(--ok)}
+.card .tg i.o{background:var(--accs);color:var(--acc)}
+.card[disabled]{opacity:.5;cursor:default}
+.foot{color:var(--mut);font-size:15px;margin:16px 0 0}
+.ac{background:#c8102e}.gp{background:#1f1f1f;font-size:13px}.gm{background:#3b6fe0;font-size:14px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover:not([disabled]){transform:none}}
+/* 終端機與執行視窗 */
+.term{background:#101318;color:#d6dbe3;font:13px/1.6 Consolas,"Cascadia Mono","Microsoft JhengHei",monospace;padding:14px;border-radius:0 0 9px 9px;min-height:250px}
+.term p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .u{color:#8ab4ff}.term .g{color:#4ade80}.term .y{color:#facc15}.term .d{color:#8b93a1}
+.term .ask{display:inline-block;position:relative;border:1px solid #3a4150;border-radius:6px;padding:6px 10px;margin:4px 0 8px}
+.run{max-width:440px;margin:0 auto;width:100%}
+.run .in{display:flex;gap:8px;align-items:center;margin:10px 0 14px}
+.run .in span{flex:none}
+.run .in div{flex:1;border:1px solid #7a7f87;border-radius:3px;padding:5px 8px;font:12px/1.4 Consolas,monospace;background:#fff}.run .in .cut{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy.long span{font:500 13px/1.5 Consolas,"Cascadia Mono",monospace}
+.gchat .main{background:#fff}.gchat .side{background:#f4f4f4;border-color:#e5e5e5}
+.gchat .ub{background:#f0f0f0}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
- <h1>BIM MCP 安裝教學：讓 Claude 直接操作 Revit 2027</h1>
- <p class="sub">兩種方法選一種：交給你的 Claude 幫你裝，或自己看圖一步一步按（橘色框框閃的地方就是要按的地方）。</p>
- <div class="ways">
-  <section class="way fast">
-   <p class="wk">方法一 · 最快</p>
-   <h3>把這句話貼給你的 Claude</h3>
-   <div class="copy"><span>請幫我安裝 BIM MCP：https://github.com/seamus0622/bim-mcp-guide ，照 README 裡「給 Claude 的安裝步驟」做。</span><button data-copy="請幫我安裝 BIM MCP：https://github.com/seamus0622/bim-mcp-guide ，照 README 裡「給 Claude 的安裝步驟」做。">複製</button></div>
-   <p class="sm">Claude 問「允許執行嗎？」按<b>允許</b>。裝完照它說的做 3 件事：完全結束 Claude 再打開 → Revit 按 Always Load → 跟 Claude 說「用 bim_health 檢查 Revit」。</p>
-   <p class="sm mut">會自動裝在跟你的 Revit 2027 同一個磁碟。需要 Claude 桌面版，而且 Claude 能在你的電腦上執行指令。Claude 說沒辦法的話，改用方法二。</p>
-  </section>
-  <section class="way">
-   <p class="wk b">方法二 · 看圖自己裝</p>
-   <h3>下載安裝包，跟著下面的圖一步一步按</h3>
-   <a class="dl" href="https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip">↓ 下載安裝包 <small>BIM-MCP_R2027_Setup.zip · 約 76 MB</small></a>
-   <p class="sm"><button class="go" data-step="0">從第 0 步開始看圖 ↓</button></p>
-   <p class="sm mut">方法一裝完後，也可以從第 6 步開始看圖對照。</p>
-  </section>
- </div>
- <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+ <h1 id="h1">BIM 組 MCP 安裝教學</h1>
+ <p class="sub" id="sub">讓 AI 直接操作 Revit 和 AutoCAD。先選軟體、版本、你用的 AI，再跟著圖一步一步按。</p>
+ <div class="crumbs" id="crumbs"></div>
 </div></header>
 
-<nav class="rail scroll" id="rail" aria-label="步驟"></nav>
+<section class="band pick" id="pickw" hidden><div class="wrap" id="pick"></div></section>
 
-<main class="band stage wrap" id="stage" style="padding-top:8px">
- <div class="pic" id="pic" aria-label="示意畫面"></div>
- <div class="txt">
-  <p class="no" id="no"></p>
-  <h2 id="ttl"></h2>
-  <div id="body"></div>
-  <div class="nav">
-   <button class="btn" id="prev">← 上一步</button>
-   <button class="btn main" id="next">做完了，下一步 →</button>
+<div id="tut" hidden>
+ <div class="band" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="ways" id="ways"></div><div class="meter" aria-hidden="true"><i id="bar"></i></div></div></div>
+ <nav class="rail scroll" id="rail" aria-label="步驟"></nav>
+ <main class="band stage wrap" id="stage" style="padding-top:8px">
+  <div class="pic" id="pic" aria-label="示意畫面"></div>
+  <div class="txt">
+   <p class="no" id="no"></p>
+   <h2 id="ttl"></h2>
+   <div id="body"></div>
+   <div class="nav">
+    <button class="btn" id="prev">← 上一步</button>
+    <button class="btn main" id="next">做完了，下一步 →</button>
+   </div>
   </div>
- </div>
-</main>
-
-<section class="band faq" id="faq"><div class="wrap">
- <h2>卡住了？看這裡</h2>
- <p class="sub">黑色安裝視窗如果出現紅字，照紅字的內容找下面對應的那一條。</p>
- <div id="faqs"></div>
-</div></section>
+ </main>
+ <section class="band faq" id="faq"><div class="wrap">
+  <h2>卡住了？看這裡</h2>
+  <p class="sub">安裝視窗如果出現紅字，照紅字的內容找下面對應的那一條。</p>
+  <div id="faqs"></div>
+ </div></section>
+</div>
 
 <footer class="band"><div class="wrap">
- <p>安裝包：BIM-MCP_R2027_組員安裝包_20261125 · Revit 2027 外掛 Horizun.Revit.dll 3.0.1.0 · MCP 伺服器 bim-mcp.exe 1.0.1.0 · 打包時間 2026-11-25</p>
- <p>畫面為示意圖，實際按鈕文字可能因 Windows、Revit 語言版本略有不同。有問題請找 BIM 組。</p>
+ <p id="ver">安裝包：Revit 2027（外掛 3.0.1）· Revit 2024（BIM MCP 1.0.1，外掛 3.0.1）· AutoCAD MCP 豐譽版（2026-12-03）· 維護：豐譽營造 BIM 組</p>
+ <p>畫面為示意圖，實際按鈕文字可能因 Windows、軟體語言版本略有不同。有問題請找 BIM 組。</p>
 </div></footer>
 
 <script>
 {
+const REPO='https://github.com/seamus0622/bim-mcp-guide';
+const SITE='https://seamus0622.github.io/bim-mcp-guide';
+const DL=f=>`${REPO}/releases/latest/download/${f}`;
 const N=(t,c='')=>`<b class="n ${c}">${t}</b>`;
 const winbar=(icon,title,x='')=>`<div class="bar">${icon}<span class="t">${title}</span><span class="ctl"><i>—</i><i>▢</i><i class="${x}">✕${x?N(1):''}</i></span></div>`;
-const copyBox=t=>`<div class="copy"><span>${t}</span><button data-copy="${t.replace(/"/g,'&quot;')}">複製</button></div>`;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const copyBox=t=>`<div class="copy${t.length>80?' long':''}"><span>${esc(t)}</span><button data-copy="${esc(t)}">複製</button></div>`;
+const ico=(cls,t,sm)=>`<span class="ico ${cls}${sm?' sm':''}">${t}</span>`;
 
-const S=[
-{r:'準備',t:'開始前，先確認這 3 件事',
- pic:`<div class="tiles" id="tiles">
-  <button class="tile" data-k="rv"><span class="ico rv">R</span><span><b>Revit 2027</b><small>電腦裡已經裝好（2027.4 也可以）</small></span><i class="ck">✓</i></button>
-  <button class="tile" data-k="cl"><span class="ico cl">C</span><span><b>Claude 桌面版</b><small>已經安裝，而且有登入帳號</small></span><i class="ck">✓</i></button>
-  <button class="tile" data-k="zp"><span class="ico zp">ZIP</span><span><b>安裝包 zip 檔</b><small>BIM-MCP_R2027_Setup.zip</small></span><i class="ck">✓</i></button>
- </div>`,
- body:`<ol class="plain"><li>左邊三項都有了，就點一下打勾。</li><li>BIM MCP 要裝在跟 <b>Revit 2027 同一個磁碟</b>。不知道 Revit 裝在哪？看第 4 步的說明。</li><li>不用另外裝 .NET 或 Python，安裝包裡都有。</li></ol>
- <p class="note"><b>還沒有安裝包？</b>按這裡下載，存到「下載」資料夾就好：<br><a class="dl" style="font-size:16px;margin-top:8px" href="https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip">↓ 下載 BIM-MCP_R2027_Setup.zip</a></p>
- <p class="note"><b>還沒有 Claude 桌面版？</b>請先找 BIM 組協助安裝並登入，再回來這一頁。</p>`},
+/* ---------- 軟體與 AI ---------- */
+const P={
+ r2027:{sw:'revit',name:'Revit 2027',short:'2027',ic:['rv','R'],zip:'BIM-MCP_R2027_Setup.zip',mb:'76',doc:'revit-2027',
+  inst:'INSTALL.cmd',folder:'BIM-MCP_R2027_組員安裝包_20261125',files:[['fd','addin'],['fd','server'],['cm','INSTALL.cmd',1],['tx','install.ps1'],['cm','UNINSTALL.cmd'],['tx','uninstall.ps1'],['tx','版本.txt'],['tx','請先看我.txt']],
+  where:'跟 Revit 2027 同一個磁碟（例如 D:\\BIM-MCP）',auto:['claude'],test:'用 bim_health 檢查 Revit',app:'Revit',
+  con:[['g','BIM MCP － Revit 2027 外掛＋MCP 伺服器 安裝'],['',''],['c','[1/6] 檢查環境'],['g','  安裝位置：D:\\BIM-MCP'],['c','[2/6] 複製 Revit 2027 外掛'],['g','  D:\\BIM-MCP\\2027\\BIM-MCP'],['c','[3/6] 複製 MCP 伺服器（bim-mcp.exe＋engine）'],['g','  D:\\BIM-MCP\\server'],['c','[4/6] 寫入 Revit 2027 外掛清單（.addin）'],['g','  …\\Revit\\Addins\\2027\\BIM-MCP.addin'],['c','[5/6] 把 bim-mcp 加到 Claude 桌面版'],['g','  已寫入 …\\Claude\\claude_desktop_config.json'],['c','[6/6] Claude Code（有裝才設定）'],['g','  沒有裝 Claude Code，略過'],['',''],['g','安裝完成。接下來：'],['','  1. 完全結束 Claude，再重新開啟。'],['','  2. 開啟 Revit 2027，選「Always Load」…']],
+  steps:'[1/6] 到 [6/6]'},
+ r2024:{sw:'revit',name:'Revit 2024',short:'2024',ic:['rv','R'],zip:'BIM-MCP_R2024_Setup.zip',mb:'78',doc:'revit-2024',
+  inst:'安裝.cmd',folder:'BIM-MCP-1.0.1',files:[['fd','app'],['fd','revit-addin'],['fd','tools'],['cm','安裝.cmd',1],['cm','移除.cmd'],['tx','說明.txt']],
+  where:'C 槽（Revit 2024 必須裝在 C:\\Program Files\\Autodesk\\Revit 2024）',auto:['claude','codex'],test:'用 bim_health 檢查 Revit 連線',app:'Revit',
+  con:[['c','BIM MCP 1.0.1 安裝程式'],['','安裝來源：…\\BIM-MCP-1.0.1'],['',''],['c','[1/5] 安裝主程式到 …\\AppData\\Local\\Programs\\BIM-MCP'],['','  完成'],['c','[2/5] 安裝 Revit 2024 外掛'],['','  完成：…\\Revit\\Addins\\2024\\BIM-MCP'],['c','[3/5] 註冊到 Codex'],['y','  未偵測到 Codex，略過。'],['c','[4/5] 註冊到 Claude Code'],['y','  未偵測到 Claude Code，略過。'],['c','[5/5] 註冊到 Claude Desktop'],['','  完成：…\\Claude\\claude_desktop_config.json（原檔已備份）'],['c','驗證 BIM MCP…'],['g','  BIM MCP 正常：XX 個工具'],['g','安裝完成。']],
+  steps:'[1/5] 到 [5/5]，再驗證一次'},
+ acad:{sw:'autocad',name:'AutoCAD',short:'2024 以上',ic:['ac','A'],zip:'AutoCAD-MCP_Setup.zip',mb:'58',doc:'autocad',
+  inst:'INSTALL.cmd',folder:'AutoCAD-MCP_豐譽版',files:[['fd','runtime'],['cm','INSTALL.cmd',1],['tx','install.ps1'],['cm','UNINSTALL.cmd'],['tx','uninstall.ps1'],['tx','版本.txt'],['tx','請先看我.txt']],
+  where:'跟 AutoCAD 同一個磁碟（例如 D:\\AutoCAD-MCP）',auto:['claude'],test:'AutoCAD 連上了嗎？',app:'AutoCAD',
+  con:[['g','豐譽營造 BIM 組 － AutoCAD MCP 安裝（離線版）'],['',''],['c','[1/5] 檢查環境'],['g','  安裝位置：D:\\AutoCAD-MCP'],['c','[2/5] 複製 AutoCAD MCP 執行環境（約 1 分鐘）'],['g','  D:\\AutoCAD-MCP\\python'],['c','[3/5] 建立工作資料夾'],['g','  …\\Documents\\AutoCAD-MCP（要處理的圖請複製到這裡）'],['c','[4/5] 把 autocad 加到 Claude 桌面版'],['g','  已寫入 …\\Claude\\claude_desktop_config.json'],['c','[5/5] 自我檢查'],['g','  元件檢查正常'],['y','  目前沒有開 AutoCAD（正常，測試前再打開就好）'],['',''],['g','安裝完成。接下來：'],['','  1. 打開 Claude。'],['','  2. 打開 AutoCAD 和一張圖…']],
+  steps:'[1/5] 到 [5/5]'}
+};
+const A={
+ claude:{name:'Claude',app:'Claude 桌面版',ic:['cl','C'],need:'Claude 桌面版已安裝並登入',no:'claude.ai 網頁版不行'},
+ codex:{name:'GPT',app:'ChatGPT 桌面版／Codex',ic:['gp','GPT'],need:'ChatGPT 桌面版、Codex app 或 Codex CLI 已安裝並登入',no:'ChatGPT 網頁版、手機 App 不行'},
+ gemini:{name:'Gemini',app:'Gemini CLI',ic:['gm','Ge'],need:'Gemini CLI 已安裝並登入',no:'Gemini 網頁版、手機 App 不行'}
+};
+const regCmd=(ai,prod)=>`powershell -NoProfile -ExecutionPolicy Bypass -Command "$f=Join-Path $env:TEMP 'register-ai.ps1'; curl.exe -sL -o $f ${SITE}/tools/register-ai.ps1; & $f -Ai ${ai} -Product ${prod}; pause"`;
+const ask=(p)=>`請幫我安裝${p.sw==='revit'?` ${p.name} 的 BIM MCP`:' AutoCAD MCP'}：${REPO}/blob/main/install/${p.doc}.md ，照裡面的步驟做。`;
 
-{r:'關 Revit',t:'把所有 Revit 都關掉',
- pic:`<div class="win">${winbar('<span class="ico rv sm">R</span>','Autodesk Revit 2027 - 專案1.rvt','hot')}<div class="viewa" style="height:240px"></div></div>`,
- body:`<ol><li>先<b>存檔</b>。</li><li>按 Revit 視窗右上角的 <span class="k">✕</span> 關掉。</li><li>有開好幾個 Revit（例如 2024 和 2027 都開著）要<b>全部</b>關掉。</li></ol>
- <p class="note warn"><b>為什麼？</b>Revit 開著的時候裝不進去，安裝程式會直接停下來。</p>`},
-
-{r:'關 Claude',t:'把 Claude 完全結束',
- pic:`<div class="desk2">
-  <div class="cmenu menu"><div>顯示 Claude</div><div class="sep"></div><div class="hot">結束（Quit）${N(3)}</div></div>
-  <div class="traypop"><i></i><i></i><i></i><i></i><span class="ico cl sm hot">C${N(2)}</span><i></i></div>
-  <div class="taskbar"><span class="l"><i></i><i></i><i></i><i></i></span><span class="r"><i class="chev hot">^${N(1)}</i><span>中</span><span>14:55</span></span></div>
- </div>`,
- body:`<ol><li>點螢幕<b>右下角</b>工作列的 <span class="k">^</span> 小箭頭。</li><li>在橘色的 Claude 圖示上按<b>滑鼠右鍵</b>。</li><li>選「<b>結束</b>」（英文是 Quit）。</li></ol>
- <p class="note warn"><b>只按視窗的 ✕ 不算！</b>Claude 會躲在背景繼續跑，安裝會失敗。一定要從右下角結束。</p>`},
-
-{r:'解壓縮',t:'把安裝包解壓縮',
- pic:`<div class="duo">
-  <div><p class="cap">① 在 zip 上按右鍵</p><div class="win">${winbar('<span class="ico fd sm"></span>','下載')}
-   <div class="rows" style="padding:6px 0 10px"><div class="row sel"><span class="ico zp sm">Z</span><span>BIM-MCP_R2027_Setup.zip</span></div><div class="row"><span class="ico tx sm">PDF</span><span>其他檔案.pdf</span></div>
-   <div class="menu" style="margin:2px 0 0 36px"><div>開啟</div><div class="hot">全部解壓縮…${N(1)}</div><div>複製</div><div class="sep"></div><div>內容</div></div></div></div></div>
-  <div><p class="cap">② 按「解壓縮」</p><div class="win"><div class="bar"><span class="t">解壓縮 (壓縮的) 資料夾</span></div>
-   <div style="padding:14px"><p style="margin:0 0 6px">檔案會解壓縮至這個資料夾：</p><div style="border:1px solid #b6bcc6;border-radius:4px;padding:5px 8px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">C:\\Users\\你的帳號\\Downloads\\BIM-MCP_R2027_Setup</div>
-   <p style="margin:10px 0 16px">☑ 完成時顯示解壓縮的檔案</p><div style="text-align:right;display:flex;gap:8px;justify-content:flex-end"><span class="btnw pri hot">解壓縮${N(2)}</span><span class="btnw">取消</span></div></div></div></div>
- </div>`,
- body:`<ol><li>在 zip 檔上按<b>滑鼠右鍵</b> →「<b>全部解壓縮…</b>」。</li><li>直接按「<b>解壓縮</b>」，位置不用改。</li></ol>
- <p class="note"><b>右鍵選單找不到？</b>Windows 11 請先按「顯示其他選項」。</p>
- <p class="note warn"><b>不要</b>雙擊 zip 進去直接執行裡面的檔案，一定要先解壓縮。</p>`},
-
-{r:'執行安裝',t:'雙擊 INSTALL.cmd',
- pic:`<div class="duo">
-  <div><p class="cap">解壓出來的資料夾</p><div class="win">${winbar('<span class="ico fd sm"></span>','BIM-MCP_R2027_Setup')}
-   <div class="rows" style="padding:6px 0 8px">
-    <div class="row"><span class="ico fd sm"></span><span>addin</span><span class="ty">檔案資料夾</span></div>
-    <div class="row"><span class="ico fd sm"></span><span>server</span><span class="ty">檔案資料夾</span></div>
-    <div class="row sel hot" style="margin:6px 8px"><span class="ico cm sm">&gt;_</span><div style="line-height:1.25"><b>INSTALL.cmd</b><br><small style="color:#555">Windows 命令指令碼</small></div>${N('點兩下')}</div>
-    <div class="row"><span class="ico tx sm">PS</span><span>install.ps1</span></div>
-    <div class="row"><span class="ico cm sm">&gt;_</span><span>UNINSTALL.cmd</span></div>
-    <div class="row"><span class="ico tx sm">PS</span><span>uninstall.ps1</span></div>
-    <div class="row"><span class="ico tx sm">TXT</span><span>版本.txt</span></div>
-    <div class="row"><span class="ico tx sm">TXT</span><span>請先看我.txt</span></div>
-   </div></div></div>
-  <div><p class="cap">如果跳出這個藍色視窗</p><div class="ss"><h4>Windows 已保護您的電腦</h4><p style="margin:0">Microsoft Defender SmartScreen 已防止某個無法辨識的應用程式啟動…</p>
-   <u class="hot">其他資訊${N(1)}</u><div class="end"><span class="btnw hot">仍要執行${N(2)}</span></div></div></div>
- </div>`,
- body:`<ol><li>打開剛剛解壓出來的資料夾。如果裡面只有<b>一個資料夾</b>，再點進去一層。</li><li>找到 <b>INSTALL.cmd</b>，滑鼠左鍵<b>點兩下</b>。</li></ol>
- <p class="note warn"><b>先確認 Revit 2027 在哪個槽！</b>BIM MCP 要跟 Revit 同一個磁碟。在桌面的 Revit 2027 捷徑按右鍵 →「開啟檔案位置」，看網址列開頭：<br>・<strong>D:</strong> 開頭，或電腦根本沒有 D 槽 → 直接雙擊 INSTALL.cmd<br>・其他（例如 C: 但電腦有 D 槽）→ <button class="go" data-go="faq">看下面「Revit 2027 不是裝在 D 槽」</button></p>
- <p class="note"><b>只看到 INSTALL、沒有 .cmd？</b>那是 Windows 把副檔名藏起來了。找類型寫「Windows 命令指令碼」的那個。</p>
- <p class="note warn"><b>跳出藍色警告？</b>按「其他資訊」→「仍要執行」。這是公司 BIM 組自己做的工具，可以放心。</p>`},
-
-{r:'等完成',t:'等黑色視窗跑完',
- pic:`<div class="win"><div class="bar"><span class="ico cm sm">&gt;_</span><span class="t">C:\\Windows\\System32\\cmd.exe</span></div><div class="con" id="con"></div></div>`,
- body:`<ol><li>畫面會從 <b>[1/6]</b> 跑到 <b>[6/6]</b>，稍等一下，什麼都不用按。</li><li>看到綠字「<b>安裝完成</b>」。</li><li>按鍵盤<b>任意一個鍵</b>，視窗就會關掉。</li></ol>
- <p class="note">會裝到 <strong>D:\\BIM-MCP</strong>；電腦沒有 D 槽就裝到 <strong>C:\\BIM-MCP</strong>。</p>
- <p class="note warn"><b>出現紅字「安裝失敗」？</b><button class="go" data-go="faq">看下面「卡住了？」</button>，照紅字的內容處理。</p>`},
-
-{r:'開 Claude',t:'重新打開 Claude',
- pic:`<div class="win"><div style="padding:16px"><div style="border:2px solid #0067c0;border-radius:20px;padding:8px 16px;font-size:15px">⌕&nbsp; Claude</div>
+/* ---------- 示意畫面 ---------- */
+const swWin=(p,x)=>p.sw==='revit'
+ ?`<div class="win">${winbar(ico('rv','R',1),`Autodesk ${p.name} - 專案1.rvt`,x)}<div class="viewa" style="height:230px"></div></div>`
+ :`<div class="win">${winbar(ico('ac','A',1),'Autodesk AutoCAD - 圖1.dwg',x)}<div class="viewa" style="height:230px;background-color:#212830;background-image:linear-gradient(#2c3440 1px,transparent 1px),linear-gradient(90deg,#2c3440 1px,transparent 1px)"></div></div>`;
+const tray=(ai)=>`<div class="desk2">
+  <div class="cmenu menu"><div>開啟</div><div class="sep"></div><div class="hot">結束（Quit）${N(3)}</div></div>
+  <div class="traypop"><i></i><i></i><i></i><i></i>${`<span class="ico ${A[ai].ic[0]} sm hot" style="font-size:9px">${A[ai].ic[1]}${N(2)}</span>`}<i></i></div>
+  <div class="taskbar"><span class="l"><i></i><i></i><i></i><i></i></span><span class="r"><i class="chev hot">^${N(1)}</i><span>中</span><span>14:55</span></span></div></div>`;
+const termWin=(title,lines)=>`<div class="win">${winbar(ico('cm','&gt;_',1),title,'')}<div class="term">${lines}</div></div>`;
+const listWin=(p)=>`<div class="win">${winbar(ico('fd','',1),p.folder)}<div class="rows" style="padding:6px 0 8px">${p.files.map(([k,n,h])=>h
+  ?`<div class="row sel hot" style="margin:6px 8px">${ico(k,'&gt;_',1)}<div style="line-height:1.25"><b>${n}</b><br><small style="color:#555">Windows 命令指令碼</small></div>${N('點兩下')}</div>`
+  :`<div class="row">${ico(k,k==='fd'?'':k==='cm'?'&gt;_':'TXT',1)}<span>${n}</span>${k==='fd'?'<span class="ty">檔案資料夾</span>':''}</div>`).join('')}</div></div>`;
+const smartscreen=`<div class="ss"><h4>Windows 已保護您的電腦</h4><p style="margin:0">Microsoft Defender SmartScreen 已防止某個無法辨識的應用程式啟動…</p><u class="hot">其他資訊${N(1)}</u><div class="end"><span class="btnw hot">仍要執行${N(2)}</span></div></div>`;
+const startMenu=(word,label)=>`<div class="win"><div style="padding:16px"><div style="border:2px solid #0067c0;border-radius:20px;padding:8px 16px;font-size:15px">⌕&nbsp; ${word}</div>
   <p style="margin:16px 0 8px;font-size:13px;color:#555">最佳比對</p>
-  <div class="row hot" style="display:flex;align-items:center;gap:12px;padding:10px;background:#eef4fb;border-radius:8px"><span class="ico cl">C</span><span><b>Claude</b><br><small style="color:#666">應用程式</small></span>${N('點這裡')}</div>
-  <div style="height:120px"></div></div></div>`,
- body:`<ol><li>按鍵盤的 <span class="k">⊞ Windows</span> 鍵（或點左下角開始）。</li><li>輸入 <b>Claude</b>。</li><li>點一下 Claude 打開它。</li></ol>
- <p class="note">Claude 打開時會自動讀取剛剛裝好的 BIM MCP 設定。</p>`},
+  <div class="row hot" style="display:flex;align-items:center;gap:12px;padding:10px;background:#eef4fb;border-radius:8px">${label}${N('點這裡')}</div><div style="height:110px"></div></div></div>`;
 
-{r:'Always Load',t:'打開 Revit 2027，選「Always Load」',
- pic:`<div class="win" style="max-width:520px;margin:0 auto;width:100%"><div class="bar"><span class="ico rv sm">R</span><span class="t">安全性 - 未簽署的增益集（Security - Unsigned Add-In）</span><span class="ctl"><i>✕</i></span></div>
-  <div style="padding:16px 16px 0"><p style="margin:0 0 4px"><b>無法驗證這個增益集的發行者。</b></p><p style="margin:0;color:#555;font-size:13px">名稱：BIM MCP　·　廠商：HRZN（豐譽營造股份有限公司 BIM 組）</p></div>
-  <div class="rbtns"><span class="btnw hot">Always Load（一律載入）${N('選這個')}</span><span class="btnw">Load Once（載入一次）</span><span class="btnw">Do Not Load（不載入）</span></div></div>`,
- body:`<ol><li>打開 <b>Revit 2027</b>。</li><li>跳出安全性視窗時，按「<b>Always Load（一律載入）</b>」。</li></ol>
- <p class="note">選了一律載入，以後就不會再問。</p>
- <p class="note warn"><b>不小心按到「不載入」？</b>關掉 Revit 再開一次，會再跳出來，這次選 Always Load。</p>`},
-
-{r:'確認頁籤',t:'確認上方有「BIM MCP」頁籤',
- pic:`<div class="win">${winbar('<span class="ico rv sm">R</span>','Autodesk Revit 2027 - 專案1.rvt')}
-  <div class="tabs scroll" style="overflow:visible;flex-wrap:wrap;padding-top:16px"><span>檔案</span><span>建築</span><span>結構</span><span>系統</span><span>插入</span><span>註解</span><span>視圖</span><span>管理</span><span>增益集</span><span>修改</span><span class="hot">BIM MCP${N('有它就對了')}</span></div>
-  <div class="ribbon"><i></i><i></i><i></i></div><div class="viewa"></div></div>`,
- body:`<ol><li>打開<b>任何一個專案</b>（.rvt 檔）。</li><li>看最上面那排頁籤，最右邊有「<b>BIM MCP</b>」就成功一半了。</li></ol>
- <p class="note warn"><b>沒看到？</b><button class="go" data-go="faq">看下面「Revit 沒有 BIM MCP 頁籤」</button>。</p>`},
-
-{r:'測試',t:'在 Claude 測試連線',
- pic:`<div class="win"><div class="bar"><span class="ico cl sm">C</span><span class="t">Claude</span></div><div class="chat"><div class="side"></div><div class="main">
-  <div class="ub">用 bim_health 檢查 Revit</div>
-  <div class="perm"><b>Claude 想要使用 bim-mcp 的工具：bim_health</b><div class="b"><span class="btnw">允許一次</span><span class="btnw pri hot">一律允許${N(2)}</span></div></div>
-  <div class="ab"><span class="ico cl sm">C</span><div><span class="ok">Revit 2027 連線正常</span><br><span style="color:#444">目前開啟的檔案：專案1.rvt</span></div></div>
+function chatPic(p,ai){
+ const reply=p.sw==='revit'?`<span class="ok">${p.name} 連線正常</span><br><span style="color:#444">目前開啟的檔案：專案1.rvt</span>`:`<span class="ok">已連上 AutoCAD</span><br><span style="color:#444">目前開啟的圖：圖1.dwg</span>`;
+ const tool=p.sw==='revit'?'bim_health':'autocad';
+ if(ai==='gemini') return termWin('Windows PowerShell - gemini',
+  `<p class="d">PS C:\\Users\\你&gt; gemini</p><p class="u">&gt; ${p.test}</p>
+   <div class="ask hot">允許執行 MCP 工具「${tool}」嗎？<br>● 允許一次　○ 一律允許${N(2)}</div>
+   <p class="g">✦ ${p.sw==='revit'?p.name+' 連線正常，開啟中：專案1.rvt':'已連上 AutoCAD，開啟中：圖1.dwg'}</p>
+   <p class="d">輸入 /mcp 可以看已連上的工具清單</p><small style="color:#7c8594">回覆內容為示意</small>`);
+ const g=ai==='codex';
+ return `<div class="win ${g?'gchat':''}"><div class="bar">${ico(A[ai].ic[0],A[ai].ic[1],1).replace('sm"','sm" style="font-size:8px"')}<span class="t">${g?'ChatGPT／Codex':'Claude'}</span></div><div class="chat"><div class="side"></div><div class="main">
+  <div class="ub">${p.test}</div>
+  <div class="perm"><b>要允許使用 ${p.sw==='revit'?'bim-mcp':'autocad'} 的工具嗎？</b><div class="b"><span class="btnw">允許一次</span><span class="btnw pri hot">一律允許${N(2)}</span></div></div>
+  <div class="ab">${ico(A[ai].ic[0],g?'G':A[ai].ic[1],1)}<div>${reply}</div></div>
   <div class="inp hot" style="margin-top:6px">輸入訊息…${N(1,'l')}</div>
-  <small style="color:#888">回覆內容為示意，實際文字會不太一樣</small></div></div></div>`,
- body:`<ol><li>Revit 保持開著。在 Claude 的輸入框貼上這句話，按 Enter：${copyBox('用 bim_health 檢查 Revit')}</li><li>如果 Claude 問能不能使用工具，按「<b>允許</b>」。</li><li>回覆裡看到 <b>Revit 2027</b> 和<b>你開的檔案名稱</b>，就是成功了！</li></ol>
- <p class="note warn"><b>Claude 說找不到 bim 工具？</b><button class="go" data-go="faq">看下面「Claude 看不到 bim_ 工具」</button>。</p>`},
+  <small style="color:#888">回覆內容為示意，實際文字會不太一樣</small></div></div></div>`;
+}
 
-{r:'完成',t:'裝好了，開始用吧！',
- pic:`<div class="donefig"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#178a4c"/><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6"/><path d="M36 62l16 16 32-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Claude 已經可以看到你的 Revit 了</p></div>`,
- body:`<p style="margin:0 0 8px">先開好 Revit 專案，再跟 Claude 說說看：</p>
- ${copyBox('列出這個專案有哪些樓層和視圖')}${copyBox('統計這個專案所有牆的數量和面積')}${copyBox('檢查風管和梁有沒有衝突')}
- <p class="note"><b>要讓 Claude 改模型或執行 Python？</b>要先到 Revit 的「BIM MCP」頁籤調整權限。</p>`}
-];
+/* ---------- 步驟 ---------- */
+function steps(pk,ai){
+ const p=P[pk],a=A[ai],S=[],rv=p.sw==='revit';
+ const reg=!p.auto.includes(ai)||ai==='codex';
+ S.push({k:'prep',r:'準備',t:'開始前，先確認這 3 件事',
+  pic:`<div class="tiles">
+   <button class="tile" data-k="${pk}-sw">${ico(p.ic[0],p.ic[1])}<span><b>${rv?p.name:'AutoCAD 2024 以上完整版'}</b><small>${rv?(pk==='r2024'?'裝在 C:\\Program Files\\Autodesk\\Revit 2024':'電腦裡已經裝好'):'LT 版不能用'}</small></span><i class="ck">✓</i></button>
+   <button class="tile" data-k="${ai}-app">${ico(a.ic[0],a.ic[1])}<span><b>${a.app}</b><small>${a.need}</small></span><i class="ck">✓</i></button>
+   <button class="tile" data-k="${pk}-zip">${ico('zp','ZIP')}<span><b>安裝包 zip 檔</b><small>${p.zip}</small></span><i class="ck">✓</i></button></div>`,
+  body:`<ol class="plain"><li>左邊三項都有了，就點一下打勾。</li><li>會裝到：<b>${p.where}</b>。</li><li>不用另外裝 .NET 或 Python，安裝包裡都有。</li></ol>
+  <p class="note"><b>還沒有安裝包？</b>按這裡下載，存到「下載」資料夾就好：<br><a class="dl" style="font-size:16px;margin-top:8px" href="${DL(p.zip)}">↓ 下載 ${p.zip}</a></p>
+  <p class="note"><b>還沒有 ${a.app}？</b>${ai==='claude'?'請先找 BIM 組協助安裝並登入。':ai==='codex'?'請先安裝 ChatGPT 桌面版或 Codex 並登入（要有 ChatGPT 付費方案）。'+a.no+'。':'請先找 BIM 組協助安裝 Gemini CLI 並登入 Google 帳號。'+a.no+'。'}</p>`});
+ if(rv) S.push({k:'closeSw',r:'關 Revit',t:`把所有 Revit 都關掉`,pic:swWin(p,'hot'),
+  body:`<ol><li>先<b>存檔</b>。</li><li>按 Revit 視窗右上角的 <span class="k">✕</span> 關掉。</li><li>有開好幾個 Revit（例如 2024 和 2027 都開著）要<b>全部</b>關掉。</li></ol><p class="note warn"><b>為什麼？</b>Revit 開著的時候裝不進去，安裝程式會直接停下來。</p>`});
+ const closeBody=ai==='claude'
+  ?`<ol><li>點螢幕<b>右下角</b>工作列的 <span class="k">^</span> 小箭頭。</li><li>在橘色的 Claude 圖示上按<b>滑鼠右鍵</b>。</li><li>選「<b>結束</b>」（英文是 Quit）。</li></ol><p class="note warn"><b>只按視窗的 ✕ 不算！</b>Claude 會躲在背景繼續跑，安裝會失敗。一定要從右下角結束。</p>`
+  :ai==='codex'
+  ?`<ol><li>關掉 ChatGPT（或 Codex）視窗。</li><li>右下角工作列 <span class="k">^</span> 裡如果還有它的圖示，按<b>右鍵 → 結束</b>。</li><li>用終端機跑 Codex 的話，把終端機視窗關掉。</li></ol>`
+  :`<ol><li>在 Gemini CLI 輸入 <span class="k">/quit</span>，或直接按終端機視窗右上角的 <span class="k">✕</span>。</li><li>有好幾個在跑 Gemini 的視窗，全部關掉。</li></ol>`;
+ S.push({k:'closeAi',r:`關 ${a.name}`,t:`把 ${a.app} 完全關掉`,
+  pic:ai==='gemini'?termWin('Windows PowerShell - gemini','<p class="d">PS C:\\Users\\你&gt; gemini</p><p class="u">&gt; /quit</p>').replace('<i class="">✕','<i class="hot">✕'+N(1)):tray(ai),
+  body:closeBody+(pk==='acad'&&ai!=='claude'?`<p class="note warn"><b>電腦上也有 Claude 的話：</b>也要從右下角 ^ → Claude 圖示按右鍵 → 結束。AutoCAD 安裝程式在 Claude 開著時不會安裝。</p>`:'')});
+ S.push({k:'unzip',r:'解壓縮',t:'把安裝包解壓縮',
+  pic:`<div class="duo"><div><p class="cap">① 在 zip 上按右鍵</p><div class="win">${winbar(ico('fd','',1),'下載')}
+   <div class="rows" style="padding:6px 0 10px"><div class="row sel">${ico('zp','Z',1)}<span>${p.zip}</span></div><div class="row">${ico('tx','PDF',1)}<span>其他檔案.pdf</span></div>
+   <div class="menu" style="margin:2px 0 0 36px"><div>開啟</div><div class="hot">全部解壓縮…${N(1)}</div><div>複製</div><div class="sep"></div><div>內容</div></div></div></div></div>
+   <div><p class="cap">② 按「解壓縮」</p><div class="win"><div class="bar"><span class="t">解壓縮 (壓縮的) 資料夾</span></div>
+   <div style="padding:14px"><p style="margin:0 0 6px">檔案會解壓縮至這個資料夾：</p><div style="border:1px solid #b6bcc6;border-radius:4px;padding:5px 8px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">C:\\Users\\你的帳號\\Downloads\\${p.zip.replace('.zip','')}</div>
+   <p style="margin:10px 0 16px">☑ 完成時顯示解壓縮的檔案</p><div style="display:flex;gap:8px;justify-content:flex-end"><span class="btnw pri hot">解壓縮${N(2)}</span><span class="btnw">取消</span></div></div></div></div></div>`,
+  body:`<ol><li>在 zip 檔上按<b>滑鼠右鍵</b> →「<b>全部解壓縮…</b>」。</li><li>直接按「<b>解壓縮</b>」，位置不用改。</li></ol><p class="note"><b>右鍵選單找不到？</b>Windows 11 請先按「顯示其他選項」。</p><p class="note warn"><b>不要</b>雙擊 zip 進去直接執行裡面的檔案，一定要先解壓縮。</p>`});
+ const driveNote=pk==='r2024'
+  ?`<p class="note warn"><b>Revit 2024 要裝在 C 槽！</b>這版安裝程式只認 <strong>C:\\Program Files\\Autodesk\\Revit 2024</strong>，主程式也會自動裝在 C 槽。Revit 2024 不在這裡的話會安裝失敗，請找 BIM 組。</p>`
+  :`<p class="note warn"><b>先確認 ${p.app} 在哪個槽！</b>要跟 ${p.app} 同一個磁碟。在桌面的 ${p.app} 捷徑按右鍵 →「開啟檔案位置」，看網址列開頭：<br>・<strong>D:</strong> 開頭，或電腦根本沒有 D 槽 → 直接雙擊 ${p.inst}<br>・其他（例如 C: 但電腦有 D 槽）→ <button class="go" data-go="faq">看下面「${p.app} 不是裝在 D 槽」</button></p>`;
+ S.push({k:'run',r:'執行安裝',t:`雙擊 ${p.inst}`,
+  pic:`<div class="duo"><div><p class="cap">解壓出來的資料夾</p>${listWin(p)}</div><div><p class="cap">如果跳出這個藍色視窗</p>${smartscreen}</div></div>`,
+  body:`<ol><li>打開剛剛解壓出來的資料夾。如果裡面只有<b>一個資料夾</b>（${p.folder}），再點進去一層。</li><li>找到 <b>${p.inst}</b>，滑鼠左鍵<b>點兩下</b>。</li></ol>${driveNote}
+  <p class="note"><b>只看到「${p.inst.replace('.cmd','')}」、沒有 .cmd？</b>那是 Windows 把副檔名藏起來了。找類型寫「Windows 命令指令碼」的那個。</p>
+  <p class="note warn"><b>跳出藍色警告？</b>按「其他資訊」→「仍要執行」。這是公司 BIM 組自己做的工具，可以放心。</p>`});
+ S.push({k:'wait',r:'等完成',t:'等黑色視窗跑完',pic:`<div class="win"><div class="bar">${ico('cm','&gt;_',1)}<span class="t">C:\\Windows\\System32\\cmd.exe</span></div><div class="con" id="con"></div></div>`,
+  body:`<ol><li>畫面會從 <b>${p.steps}</b>，稍等一下，什麼都不用按。</li><li>看到綠字「<b>安裝完成</b>」。</li><li>按鍵盤<b>任意一個鍵</b>，視窗就會關掉。</li></ol>
+  <p class="note">會裝到：<strong>${p.where}</strong>。</p>
+  <p class="note warn"><b>出現紅字「安裝失敗」？</b><button class="go" data-go="faq">看下面「卡住了？」</button>，照紅字的內容處理。</p>`});
+ if(reg) S.push({k:'reg',r:`加到 ${a.name}`,t:`把工具加到 ${a.name}`,
+  pic:`<div class="win run"><div class="bar"><span class="t">執行</span><span class="ctl"><i>✕</i></span></div><div style="padding:14px">
+   <p style="margin:0">輸入程式、資料夾、文件或網際網路資源的名稱，Windows 會自動開啟。</p>
+   <div class="in"><span>開啟(O)：</span><div class="hot"><span class="cut">powershell -NoProfile -ExecutionPolicy Bypass -Command "…</span>${N(1)}</div></div>
+   <div style="display:flex;gap:8px;justify-content:flex-end"><span class="btnw pri hot">確定${N(2)}</span><span class="btnw">取消</span><span class="btnw">瀏覽(B)…</span></div></div></div>`,
+  body:`<ol><li>按鍵盤 <span class="k">⊞ Windows</span> ＋ <span class="k">R</span>，跳出「執行」視窗。</li><li>按下面的「複製」，在「開啟」欄位按 <span class="k">Ctrl</span>＋<span class="k">V</span> 貼上，按<b>確定</b>：${copyBox(regCmd(ai,rv?'revit':'autocad'))}</li><li>藍色視窗出現綠字「<b>完成！</b>」，按 Enter 關掉。</li></ol>
+  <p class="note"><b>為什麼要多這一步？</b>${pk==='r2024'&&ai==='codex'?'安裝程式只有在電腦有 codex 指令時才會設定 GPT，ChatGPT 桌面版的人要靠這一步。再做一次也沒關係。':`BIM 組的安裝程式只會自動設定${p.auto.map(x=>A[x].name).join('、')}，${a.name} 要另外加。`}原本的設定檔會先備份。</p>`});
+ S.push({k:'openAi',r:`開 ${a.name}`,t:`重新打開 ${a.app}`,
+  pic:ai==='claude'?startMenu('Claude',`${ico('cl','C')}<span><b>Claude</b><br><small style="color:#666">應用程式</small></span>`)
+   :ai==='codex'?startMenu('ChatGPT',`${ico('gp','GPT')}<span><b>ChatGPT</b><br><small style="color:#666">應用程式（或 Codex）</small></span>`)
+   :termWin('Windows PowerShell','<p class="d">Windows PowerShell</p><p>PS C:\\Users\\你&gt; <span class="ask hot" style="margin:0;padding:2px 8px">gemini'+N('輸入後按 Enter')+'</span></p>'),
+  body:ai==='gemini'?`<ol><li>按開始鍵，輸入 <b>PowerShell</b>（或「終端機」）打開。</li><li>輸入 <span class="k">gemini</span> 按 Enter。</li><li>輸入 <span class="k">/mcp</span> 可以看到 ${rv?'bim-mcp':'autocad'} 已經連上。</li></ol>`
+   :`<ol><li>按鍵盤的 <span class="k">⊞ Windows</span> 鍵（或點左下角開始）。</li><li>輸入 <b>${ai==='claude'?'Claude':'ChatGPT'}</b>（用 Codex 的人輸入 Codex）。</li><li>點一下打開它。</li></ol><p class="note">打開時會自動讀取剛剛裝好的設定。${ai==='codex'?'用 Codex CLI 的人，開新的終端機輸入 codex，再輸入 /mcp 可以看到工具清單。':''}</p>`});
+ if(rv){
+  S.push({k:'openSw',r:'Always Load',t:`打開 ${p.name}，選「Always Load」`,
+   pic:`<div class="win" style="max-width:520px;margin:0 auto;width:100%"><div class="bar">${ico('rv','R',1)}<span class="t">安全性 - 未簽署的增益集（Security - Unsigned Add-In）</span><span class="ctl"><i>✕</i></span></div>
+    <div style="padding:16px 16px 0"><p style="margin:0 0 4px"><b>無法驗證這個增益集的發行者。</b></p><p style="margin:0;color:#555;font-size:13px">名稱：BIM MCP　·　廠商：HRZN（豐譽營造股份有限公司 BIM 組）</p></div>
+    <div class="rbtns"><span class="btnw hot">Always Load（一律載入）${N('選這個')}</span><span class="btnw">Load Once（載入一次）</span><span class="btnw">Do Not Load（不載入）</span></div></div>`,
+   body:`<ol><li>打開 <b>${p.name}</b>。</li><li>跳出安全性視窗時，按「<b>Always Load（一律載入）</b>」。</li></ol><p class="note">選了一律載入，以後就不會再問。</p><p class="note warn"><b>不小心按到「不載入」？</b>關掉 Revit 再開一次，會再跳出來，這次選 Always Load。</p>`});
+  S.push({k:'ribbon',r:'確認頁籤',t:'確認上方有「BIM MCP」頁籤',
+   pic:`<div class="win">${winbar(ico('rv','R',1),`Autodesk ${p.name} - 專案1.rvt`)}<div class="tabs scroll" style="overflow:visible;flex-wrap:wrap;padding-top:16px"><span>檔案</span><span>建築</span><span>結構</span><span>系統</span><span>插入</span><span>註解</span><span>視圖</span><span>管理</span><span>增益集</span><span>修改</span><span class="hot">BIM MCP${N('有它就對了')}</span></div><div class="ribbon"><i></i><i></i><i></i></div><div class="viewa"></div></div>`,
+   body:`<ol><li>打開<b>任何一個專案</b>（.rvt 檔）。</li><li>看最上面那排頁籤，有「<b>BIM MCP</b>」就成功一半了。</li></ol><p class="note warn"><b>沒看到？</b><button class="go" data-go="faq">看下面「Revit 沒有 BIM MCP 頁籤」</button>。</p>`});
+ } else {
+  S.push({k:'openSw',r:'開 AutoCAD',t:'打開 AutoCAD 和一張圖',
+   pic:`<div class="duo"><div><p class="cap">① 要處理的圖放這裡</p><div class="win">${winbar(ico('fd','',1),'文件 › AutoCAD-MCP')}<div class="rows" style="padding:6px 0 10px"><div class="row sel hot" style="margin:6px 8px">${ico('ac','DWG',1).replace('sm"','sm" style="font-size:7px"')}<span>圖1.dwg</span>${N(1)}</div><div class="row">${ico('ac','DWG',1).replace('sm"','sm" style="font-size:7px"')}<span>平面圖.dwg</span></div></div></div></div><div><p class="cap">② 用 AutoCAD 打開</p>${swWin(p,'')}</div></div>`,
+   body:`<ol><li>把要讓 AI 處理的圖，<b>複製</b>到「<b>文件 › AutoCAD-MCP</b>」資料夾（安裝時自動建好的）。</li><li>打開 <b>AutoCAD</b>（完整版），開一張圖。</li></ol><p class="note"><b>為什麼要放這個資料夾？</b>為了安全，AI 用路徑開圖、另存、匯出時，只能碰這個資料夾裡的檔案。已經在 AutoCAD 開著的圖不受影響。</p>`});
+ }
+ S.push({k:'test',r:'測試',t:`在 ${a.name} 測試連線`,pic:chatPic(p,ai),
+  body:`<ol><li>${rv?`${p.app} 保持開著。`:'AutoCAD 和圖保持開著。'}在 ${a.app} 輸入這句話，按 Enter：${copyBox(p.test)}</li><li>如果問能不能使用工具，選「<b>允許</b>」。</li><li>${rv?`回覆裡看到 <b>${p.name}</b> 和<b>你開的檔案名稱</b>`:'回覆說<b>已連上 AutoCAD</b>'}，就是成功了！</li></ol>
+  <p class="note warn"><b>${a.name} 說找不到工具？</b><button class="go" data-go="faq">看下面「${a.name} 看不到工具」</button>。</p>`});
+ const tries=rv?['列出這個專案有哪些樓層和視圖','統計這個專案所有牆的數量和面積','檢查風管和梁有沒有衝突']:['列出這張圖有哪些圖層','這張圖裡有哪些圖塊？各有幾個？','幫我在圖上畫一個 10m × 5m 的矩形'];
+ S.push({k:'done',r:'完成',t:'裝好了，開始用吧！',
+  pic:`<div class="donefig"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#178a4c"/><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6"/><path d="M36 62l16 16 32-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><p>${a.name} 已經可以操作你的 ${p.app} 了</p></div>`,
+  body:`<p style="margin:0 0 8px">先開好${rv?' Revit 專案':' AutoCAD 和圖'}，再跟 ${a.name} 說說看：</p>${tries.map(copyBox).join('')}
+  ${rv?'<p class="note"><b>要讓 AI 改模型或執行 Python？</b>要先到 Revit 的「BIM MCP」頁籤調整權限。</p>':'<p class="note"><b>要開別的圖？</b>先複製到「文件 › AutoCAD-MCP」，再叫 AI 開。</p>'}
+  ${rv?'<p class="note"><b>Revit 2024 和 2027 同時開著？</b>先跟 AI 說「執行 bim_target year=2024」（或 2027），指定要操作哪一個。</p>':''}`});
+ return S;
+}
 
+/* ---------- 常見問題 ---------- */
 const F=[
- ['紅字：偵測到 Revit 正在執行','還有 Revit 沒關。把所有 Revit 關掉（也看看工作列有沒有藏著的），再雙擊 INSTALL.cmd 一次。',1],
- ['紅字：BIM MCP 伺服器正在執行（Claude 開著）','Claude 沒有完全結束。從右下角 ^ → Claude 圖示按右鍵 → 結束，再重新執行 INSTALL.cmd。',2],
- ['紅字：請先把 zip「全部解壓縮」到一個資料夾','你是直接在 zip 裡面點兩下執行的。先右鍵 → 全部解壓縮，再到解壓出來的資料夾裡執行。',3],
- ['紅字：安裝包不完整，缺少…','檔案可能沒解壓完整，或被防毒軟體刪掉了。刪掉解壓的資料夾重新解壓縮一次；還是不行就找 BIM 組重新拿安裝包。',3],
- ['黃字：找不到 Revit 2027 的安裝痕跡','安裝會繼續跑完，不用緊張。但請確認這台電腦真的有裝 Revit 2027，沒有的話外掛不會出現。',0],
- ['Revit 沒有 BIM MCP 頁籤','<p>1. 確認開的是 <b>Revit 2027</b>，不是 2024 或其他版本。</p><p>2. 開 Revit 時有沒有選「Always Load」？按錯就關掉 Revit 重開再選一次。</p><p>3. 還是沒有：確認這個檔案存在 <code>%APPDATA%\\Autodesk\\Revit\\Addins\\2027\\BIM-MCP.addin</code>（可以貼到檔案總管的網址列），沒有的話重新執行 INSTALL.cmd。</p>',7],
- ['Claude 看不到 bim_ 工具 / 說沒有這個工具','<p>1. 最常見：Claude 沒有<b>完全結束</b>再開。從右下角 ^ → 右鍵 → 結束，再打開一次。</p><p>2. 防毒軟體可能把 <code>bim-mcp.exe</code> 隔離了，請找 IT 或 BIM 組放行。</p><p>3. 紀錄檔在 <code>%LOCALAPPDATA%\\BIM-MCP\\logs\\bim-mcp.log</code>，找 BIM 組時可以一起附上。</p>',2],
- ['安裝程式說改不了 Claude 設定檔（要手動設定）','<p>Claude → 設定 → 開發者 → 編輯設定，在 <code>mcpServers</code> 裡加入下面這行（如果裝在其他槽，把 D 換成實際的磁碟代號），存檔後完全結束 Claude 再開：</p>'+copyBox('"bim-mcp": { "command": "D:\\\\BIM-MCP\\\\server\\\\bim-mcp.exe", "args": [] }'),0],
- ['同時開著 Revit 2024 和 2027','先跟 Claude 說「執行 bim_target year=2027」，它就會操作 2027 那一個。'+copyBox('執行 bim_target year=2027'),0],
- ['這台電腦也有舊版 Revit 2024 外掛（BIM-MCP 1.0.1）','舊版外掛可能和新版伺服器不相容，請找 BIM 組拿 Revit 2024 用的 3.0.1 版外掛。',0],
- ['Revit 2027 不是裝在 D 槽','<p>BIM MCP 要跟 Revit 裝在同一個磁碟，但 INSTALL.cmd 預設裝 D 槽。請改用指令指定位置：</p><p>1. 打開解壓出來、有 INSTALL.cmd 的那個資料夾，在上方網址列輸入 <b>cmd</b> 按 Enter。</p><p>2. 在跳出的黑色視窗貼上下面這行按 Enter（Revit 在 C 槽就照貼；在其他槽就把 C 換成那個槽的字母）：</p>'+copyBox('INSTALL.cmd -InstallRoot "C:\\BIM-MCP"')+'<p>或直接用上面的方法一交給 Claude，它會自動找 Revit 所在的磁碟。</p>',4],
- ['要解除安裝','先關掉 Revit 和 Claude，在安裝包資料夾雙擊 <b>UNINSTALL.cmd</b>。',0]
+ {p:['r2027'],q:'紅字：偵測到 Revit 正在執行',a:'還有 Revit 沒關。把所有 Revit 關掉（也看看工作列有沒有藏著的），再雙擊 INSTALL.cmd 一次。',s:'closeSw'},
+ {p:['r2027'],q:'紅字：BIM MCP 伺服器正在執行（Claude 開著）',a:'有 AI 程式還在用舊的 BIM MCP。把 Claude（右下角 ^ → 右鍵 → 結束）和 ChatGPT／Codex、Gemini 都完全關掉，再重新執行 INSTALL.cmd。',s:'closeAi'},
+ {p:['r2027'],q:'紅字：請先把 zip「全部解壓縮」到一個資料夾',a:'你是直接在 zip 裡面點兩下執行的。先右鍵 → 全部解壓縮，再到解壓出來的資料夾裡執行。',s:'unzip'},
+ {p:['r2027','r2024'],q:'紅字：安裝包不完整',a:'檔案可能沒解壓完整，或被防毒軟體刪掉了。刪掉解壓的資料夾重新解壓縮一次；還是不行就找 BIM 組。',s:'unzip'},
+ {p:['r2027'],q:'黃字：找不到 Revit 2027 的安裝痕跡',a:'安裝會繼續跑完，不用緊張。但請確認這台電腦真的有裝 Revit 2027，沒有的話外掛不會出現。'},
+ {p:['r2027'],q:'Revit 不是裝在 D 槽',a:`<p>BIM MCP 要跟 Revit 裝在同一個磁碟，但 INSTALL.cmd 預設裝 D 槽。請改用指令指定位置：</p><p>1. 打開解壓出來、有 INSTALL.cmd 的那個資料夾，在上方網址列輸入 <b>cmd</b> 按 Enter。</p><p>2. 在跳出的黑色視窗貼上下面這行按 Enter（Revit 在 C 槽就照貼；在其他槽就把 C 換成那個槽的字母）：</p>${copyBox('INSTALL.cmd -InstallRoot "C:\\BIM-MCP"')}<p>或直接用上面的方法一交給 AI，它會自動找 Revit 所在的磁碟。</p>`,s:'run'},
+ {p:['r2024'],q:'紅字：找不到 Revit 2024（C:\\Program Files\\Autodesk\\Revit 2024）',a:'這版安裝程式只支援裝在 C:\\Program Files\\Autodesk\\Revit 2024 的 Revit 2024。你的 Revit 2024 裝在別的地方，或根本沒裝，請找 BIM 組。'},
+ {p:['r2024'],q:'紅字：Revit 正在執行，請先關閉 Revit 再安裝',a:'還有 Revit 沒關（2024、2027 都要關）。全部關掉後，再雙擊「安裝.cmd」一次。',s:'closeSw'},
+ {p:['r2024'],q:'紅字：BIM MCP 正在被使用（通常是 Codex／Claude 開著）',a:'電腦上已經有 BIM MCP 在跑（可能之前裝過 2027 版）。把 Claude、ChatGPT／Codex、Gemini 都完全關掉，再執行一次。',s:'closeAi'},
+ {p:['r2024'],q:'紅字：MCP 啟動驗證失敗',a:'BIM MCP 裝好了但啟動不了，通常是防毒軟體擋住。請找 IT 或 BIM 組放行 <code>%LOCALAPPDATA%\\Programs\\BIM-MCP</code>。安裝紀錄在 <code>%LOCALAPPDATA%\\BIM-MCP\\logs</code>，找 BIM 組時一起附上。'},
+ {p:['r2024'],q:'AI 說連不到 Revit',a:'確認 Revit 2024 已經打開一個專案，而且沒有停在任何指令或編輯模式（在 Revit 按兩次 Esc），再叫 AI 試一次。'},
+ {p:['r2027','r2024'],q:'Revit 沒有 BIM MCP 頁籤',a:'<p>1. 確認開的版本對（2027 或 2024）。</p><p>2. 開 Revit 時有沒有選「Always Load」？按錯就關掉 Revit 重開再選一次。</p><p>3. 還是沒有：重新執行一次安裝程式。</p>',s:'openSw'},
+ {p:['r2027','r2024'],q:'同時有 Revit 2024 和 2027',a:`兩個版本可以都裝，會共用同一個 BIM MCP。同時開著兩個 Revit 時，先跟 AI 說：${copyBox('執行 bim_target year=2027')}（要操作 2024 就改成 2024）。注意：用「移除.cmd」解除安裝 2024 版時，會把 AI 裡的 bim-mcp 設定整個拿掉，2027 版要重新執行一次 INSTALL.cmd。`},
+ {p:['acad'],q:'紅字：Claude 還開著',a:'AutoCAD 安裝程式在 Claude 開著時不會安裝（就算你用的是 GPT 或 Gemini 也一樣）。從右下角 ^ → Claude 圖示按右鍵 → 結束，再執行一次 INSTALL.cmd。',s:'closeAi'},
+ {p:['acad'],q:'紅字：AutoCAD MCP 伺服器正在執行',a:'之前裝過，舊的還在背景跑。把 Claude、ChatGPT／Codex、Gemini 都完全關掉，再執行一次。',s:'closeAi'},
+ {p:['acad'],q:'紅字：請先把 zip「全部解壓縮」／安裝包不完整',a:'先右鍵 → 全部解壓縮，再到解壓出來的資料夾裡執行。還是不行就刪掉資料夾重新解壓縮；再不行找 BIM 組。',s:'unzip'},
+ {p:['acad'],q:'紅字：執行環境無法啟動',a:'通常是防毒軟體擋住，請找 IT 或 BIM 組放行 AutoCAD-MCP 資料夾（例如 D:\\AutoCAD-MCP）。'},
+ {p:['acad'],q:'黃字：找不到 AutoCAD 的安裝紀錄',a:'安裝會繼續，但請確認這台電腦有 AutoCAD 完整版。LT 版不能用。'},
+ {p:['acad'],q:'AutoCAD 不是裝在 D 槽',a:`<p>AutoCAD MCP 要跟 AutoCAD 裝在同一個磁碟，但 INSTALL.cmd 預設裝 D 槽。請改用指令指定位置：</p><p>1. 打開解壓出來、有 INSTALL.cmd 的那個資料夾，在上方網址列輸入 <b>cmd</b> 按 Enter。</p><p>2. 貼上下面這行按 Enter（AutoCAD 在其他槽就把 C 換成那個槽的字母）：</p>${copyBox('INSTALL.cmd -InstallRoot "C:\\AutoCAD-MCP"')}`,s:'run'},
+ {p:['acad'],q:'AI 說不能開那張圖',a:'為了安全，AI 只能開「文件 › AutoCAD-MCP」資料夾裡的圖。先把圖複製進去再叫它開。',s:'openSw'},
+ {p:['acad'],q:'安裝程式說改不了 Claude 設定檔',a:'請找 BIM 組協助手動設定。'},
+ {ai:['claude'],q:'Claude 看不到工具',a:'<p>1. 最常見：Claude 沒有<b>完全結束</b>再開。從右下角 ^ → 右鍵 → 結束，再打開一次。</p><p>2. 防毒軟體可能把 MCP 程式隔離了，請找 IT 或 BIM 組。</p>',s:'closeAi'},
+ {ai:['codex'],q:'GPT 看不到工具',a:`<p>1. 確認用的是 <b>ChatGPT 桌面版、Codex app 或 Codex CLI</b>；ChatGPT 網頁版和手機 App 不能用。</p><p>2. 把它完全關掉再開（右下角有圖示也要結束）。</p><p>3. 還是沒有：再做一次「加到 GPT」那一步。用 Codex CLI 的人可以輸入 <b>/mcp</b> 看清單。</p>`,s:'reg'},
+ {ai:['gemini'],q:'Gemini 看不到工具',a:`<p>1. 確認用的是 <b>Gemini CLI</b>（在終端機輸入 gemini 的那個）；Gemini 網頁版和手機 App 不能用。</p><p>2. 輸入 /quit 關掉，再重新輸入 gemini。輸入 <b>/mcp</b> 可以看清單。</p><p>3. 還是沒有：再做一次「加到 Gemini」那一步。</p>`,s:'reg'},
+ {ai:['codex','gemini'],q:'「加到 AI」那一步跳出紅字',a:'<p>「找不到 BIM MCP／AutoCAD MCP」→ 前面的安裝還沒成功，先完成安裝。</p><p>「看不懂 settings.json 的內容」→ Gemini 的設定檔格式有問題，請找 BIM 組。</p><p>藍色視窗一閃就不見 → 可能被公司防毒擋住，請找 IT 或 BIM 組。</p>',s:'reg'},
+ {q:'要解除安裝',a:'先關掉 Revit／AutoCAD 和所有 AI 程式，在安裝包資料夾雙擊 <b>UNINSTALL.cmd</b>（Revit 2024 是 <b>移除.cmd</b>）。用 GPT／Gemini 的話，請 AI 幫你把設定裡的 bim-mcp 或 autocad 刪掉。'}
 ];
 
+/* ---------- 畫面切換 ---------- */
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let done=new Set(store.get('bimmcp-done',[]));
-let checks=store.get('bimmcp-checks',{});
-let cur=0;
+let checks=store.get('mcp-checks',{}),done=store.get('mcp-done',{});
+let cur=0,S=[],key='',pk='',ai='';
+const go=h=>{location.hash=h};
 
-$('faqs').innerHTML=F.map(([q,a,s])=>`<details><summary>${q}</summary><div>${a.startsWith('<p>')?a:'<p>'+a+'</p>'}${s?`<p><button class="go" data-step="${s}">回到第 ${s} 步看圖 →</button></p>`:''}</div></details>`).join('');
+function crumbs(sw,ver,aiK){
+ const c=[`<button data-h="">軟體${sw?'：<b>'+(sw==='revit'?'Revit':'AutoCAD')+'</b>':''}</button>`];
+ if(sw) c.push(`<span class="sep">›</span><button data-h="${sw}">版本${ver?'：<b>'+P[ver].short+'</b>':''}</button>`);
+ if(ver) c.push(`<span class="sep">›</span><button data-h="${ver}">AI${aiK?'：<b>'+A[aiK].name+'</b>':''}</button>`);
+ $('crumbs').innerHTML=c.join('');
+}
+const card=(h,icn,t,s,tags='',dis)=>`<button class="card" ${dis?'disabled':`data-h="${h}"`}>${icn}<b>${t}</b><small>${s}</small><span class="tg">${tags}</span></button>`;
+function pick(stage,html,q,hint){
+ $('tut').hidden=true;$('pickw').hidden=false;
+ const names=['選軟體','選版本','選 AI'];
+ $('pick').innerHTML=`<div class="dots">${names.map((n,i)=>`<span class="${i===stage?'on':i<stage?'dn':''}">${i+1}. ${n}</span>`).join('')}</div><p class="q">${q}</p><p class="hint">${hint}</p><div class="cards">${html}</div>`;
+}
+function view(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ let m=h.match(/^step-(\d+)$/);if(m)return go('r2027-claude-'+m[1]);
+ if(h==='faq')return go('r2027-claude');
+ $('h1').textContent='BIM 組 MCP 安裝教學';
+ if(!h){crumbs();return pick(0,
+  card('revit',ico('rv','R')+'','Revit','BIM 模型：查詢、建立元件、綁參數、衝突檢查',`<i>2027</i><i>2024</i>`)+
+  card('autocad',ico('ac','A'),'AutoCAD','圖面：開圖、圖層、圖塊、畫圖、另存匯出',`<i>2024 以上完整版</i>`),
+  '你要讓 AI 操作哪一套軟體？','選好之後會再問版本和你用的 AI。')}
+ if(h==='revit'){crumbs('revit');return pick(1,
+  card('r2027',ico('rv','R'),'Revit 2027','裝在跟 Revit 2027 同一個磁碟',`<i class="g">Claude 自動設定</i><i>GPT、Gemini 多一步</i>`)+
+  card('r2024',ico('rv','R'),'Revit 2024','固定裝在 C 槽（Revit 2024 要在 C:\\Program Files）',`<i class="g">Claude、Codex 自動設定</i><i>Gemini 多一步</i>`)+
+  card('',ico('tx','?'),'其他版本','2020 等其他版本準備中，請找 BIM 組','',1),
+  '你的 Revit 是哪一版？','不確定的話，打開 Revit 看啟動畫面或標題列的年份。')}
+ if(h==='autocad'){crumbs('autocad');return pick(1,
+  card('acad',ico('ac','A'),'AutoCAD 2024 以上','完整版都可以用（BIM 組實測 2024）',`<i class="g">Claude 自動設定</i><i>GPT、Gemini 多一步</i>`)+
+  card('',ico('tx','LT'),'AutoCAD LT','LT 版不支援','',1),
+  '你的 AutoCAD 是哪一版？','LT 版不能用；不確定的話，看桌面捷徑的名字有沒有「LT」。')}
+ if(P[h]){const p=P[h];crumbs(p.sw,h);return pick(2,
+  Object.keys(A).map(k=>{const a=A[k],au=p.auto.includes(k);return card(`${h}-${k}`,ico(a.ic[0],a.ic[1]),a.name,`${a.app}<br>${a.no}`,h==='r2024'&&k==='codex'?`<i class="g">有 Codex 指令會自動設定</i><i class="o">ChatGPT 桌面版多一步</i>`:au?`<i class="g">安裝程式自動設定</i>`:`<i class="o">裝完多一步設定</i>`)}).join(''),
+  '你平常用哪一個 AI？','AI 要能在你的電腦上執行程式才能用，所以要用桌面版或命令列版本，網頁版不行。')}
+ m=h.match(/^(r2027|r2024|acad)-(claude|codex|gemini)(?:-(\d+))?$/);
+ if(m){tutorial(m[1],m[2],m[3]?+m[3]:0);return}
+ go('');
+}
 
-const CON=[['g','BIM MCP － Revit 2027 外掛＋MCP 伺服器 安裝'],['',''],['c','[1/6] 檢查環境'],['g','  安裝位置：D:\\BIM-MCP'],['c','[2/6] 複製 Revit 2027 外掛'],['g','  D:\\BIM-MCP\\2027\\BIM-MCP'],['c','[3/6] 複製 MCP 伺服器（bim-mcp.exe＋engine）'],['g','  D:\\BIM-MCP\\server'],['c','[4/6] 寫入 Revit 2027 外掛清單（.addin）'],['g','  …\\Revit\\Addins\\2027\\BIM-MCP.addin'],['c','[5/6] 把 bim-mcp 加到 Claude 桌面版'],['g','  已寫入 …\\Claude\\claude_desktop_config.json'],['c','[6/6] Claude Code（有裝才設定）'],['g','  沒有裝 Claude Code，略過'],['',''],['g','安裝完成。接下來：'],['','  1. 完全結束 Claude，再重新開啟。'],['','  2. 開啟 Revit 2027，選「Always Load」…'],['','']];
-
+function tutorial(p_,a_,step){
+ const k=p_+'-'+a_;
+ if(k!==key||$('tut').hidden){key=k;pk=p_;ai=a_;S=steps(pk,ai);renderTut()}
+ show(Math.min(step,S.length-1),false);
+}
+function renderTut(){
+ const p=P[pk],a=A[ai];
+ crumbs(p.sw,pk,ai);
+ $('h1').textContent=`${p.name==='AutoCAD'?'AutoCAD 2024 以上':p.name} ＋ ${a.name} 安裝教學`;
+ $('pickw').hidden=true;$('tut').hidden=false;
+ const q=ask(p);
+ const after=p.sw==='revit'?`完全關掉 ${a.name} 再打開 → Revit 按 Always Load → 跟 ${a.name} 說「${p.test}」`:`完全關掉 ${a.name} 再打開 → 打開 AutoCAD 和一張圖 → 問「${p.test}」`;
+ $('ways').innerHTML=`<section class="way fast"><p class="wk">方法一 · 最快</p><h3>把這句話貼給你的 ${a.name}</h3>${copyBox(q)}
+  <p class="sm">${a.name} 問「允許執行嗎？」按<b>允許</b>。裝完照它說的做：${after}。</p>
+  ${pk==='acad'&&ai==='claude'?'<p class="sm"><b>注意：</b>AutoCAD 安裝時 Claude 不能開著，所以 Claude 會幫你準備好，最後請你把它結束、自己按兩下「開始安裝.cmd」。</p>':''}
+  <p class="sm mut">要用 ${a.app}（${a.no}）。${a.name} 說沒辦法的話，改用方法二。</p></section>
+  <section class="way"><p class="wk b">方法二 · 看圖自己裝</p><h3>下載安裝包，跟著下面的圖一步一步按</h3>
+  <a class="dl" href="${DL(p.zip)}">↓ 下載安裝包 <small>${p.zip} · 約 ${p.mb} MB</small></a>
+  <p class="sm"><button class="go" data-step="0">從第 0 步開始看圖 ↓</button></p><p class="sm mut">會裝到：${p.where}。</p></section>`;
+ const idx=k=>S.findIndex(s=>s.k===k);
+ const list=F.filter(f=>(!f.p||f.p.includes(pk))&&(!f.ai||f.ai.includes(ai)));
+ $('faqs').innerHTML=list.map(f=>{const i=f.s?idx(f.s):-1;return `<details><summary>${f.q}</summary><div>${f.a.startsWith('<p>')?f.a:'<p>'+f.a+'</p>'}${i>=0?`<p><button class="go" data-step="${i}">回到第 ${i} 步看圖 →</button></p>`:''}</div></details>`}).join('');
+}
 function rail(){
- $('rail').innerHTML=S.map((s,i)=>`<button data-step="${i}" class="${i===cur?'cur':''} ${done.has(i)?'done':''}" aria-current="${i===cur?'step':'false'}"><b>${done.has(i)&&i!==cur?'✓':i}</b>${s.r}</button>`).join('');
+ const d=done[key]||[];
+ $('rail').innerHTML=S.map((s,i)=>`<button data-step="${i}" class="${i===cur?'cur':''} ${d.includes(i)?'done':''}" aria-current="${i===cur?'step':'false'}"><b>${d.includes(i)&&i!==cur?'✓':i}</b>${s.r}</button>`).join('');
  const c=$('rail').querySelector('.cur');if(c)c.scrollIntoView({block:'nearest',inline:'center'});
 }
 function show(i,scroll){
@@ -349,30 +489,31 @@ function show(i,scroll){
  $('prev').disabled=cur===0;
  $('next').textContent=cur===S.length-1?'回到第一步':cur===S.length-2?'成功了！':'做完了，下一步 →';
  $('bar').style.width=(cur/(S.length-1)*100)+'%';
- if(cur===0)for(const t of document.querySelectorAll('.tile'))t.classList.toggle('on',!!checks[t.dataset.k]);
- if(cur===5){const c=$('con');c.innerHTML=CON.map(([k,t],j)=>`<p class="${k}" style="animation-delay:${j*.18}s">${t||' '}</p>`).join('')+`<p style="animation-delay:${CON.length*.18}s"><span class="press hot">請按任意鍵繼續 . . .</span></p>`;}
+ if(s.k==='prep')for(const t of document.querySelectorAll('.tile'))t.classList.toggle('on',!!checks[t.dataset.k]);
+ if(s.k==='wait'){const con=P[pk].con;$('con').innerHTML=con.map(([k,t],j)=>`<p class="${k}" style="animation-delay:${j*.16}s">${t||' '}</p>`).join('')+`<p style="animation-delay:${con.length*.16}s"><span class="press hot">請按任意鍵繼續 . . .</span></p>`}
  rail();
- try{history.replaceState(null,'','#step-'+cur)}catch(e){}
+ const want=key+(cur?'-'+cur:'');
+ if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){}}
  if(scroll)$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 }
-function next(){if(cur===S.length-1){show(0,true);return}done.add(cur);store.set('bimmcp-done',[...done]);show(cur+1,true)}
+function next(){if(cur===S.length-1){show(0,true);return}const d=done[key]||(done[key]=[]);if(!d.includes(cur))d.push(cur);store.set('mcp-done',done);show(cur+1,true)}
 
 $('next').addEventListener('click',next);
 $('prev').addEventListener('click',()=>show(cur-1,true));
 document.addEventListener('click',e=>{
+ const hb=e.target.closest('[data-h]');if(hb){go(hb.dataset.h);window.scrollTo(0,0);return}
  const st=e.target.closest('[data-step]');if(st){show(+st.dataset.step,true);return}
  const g=e.target.closest('[data-go]');if(g){$('faq').scrollIntoView({behavior:'smooth'});return}
- const t=e.target.closest('.tile');if(t){checks[t.dataset.k]=!checks[t.dataset.k];t.classList.toggle('on',checks[t.dataset.k]);store.set('bimmcp-checks',checks);return}
+ const t=e.target.closest('.tile');if(t){checks[t.dataset.k]=!checks[t.dataset.k];t.classList.toggle('on',checks[t.dataset.k]);store.set('mcp-checks',checks);return}
  const cp=e.target.closest('[data-copy]');if(cp){
   const txt=cp.dataset.copy;const okf=()=>{const o=cp.textContent;cp.textContent='已複製 ✓';setTimeout(()=>cp.textContent=o,1500)};
   try{navigator.clipboard.writeText(txt).then(okf,()=>sel(cp))}catch(err){sel(cp)}
  }
 });
 function sel(btn){const sp=btn.previousElementSibling;const r=document.createRange();r.selectNodeContents(sp);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='已選取，請按 Ctrl+C';}
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')show(cur-1,false)});
-function fromHash(){const m=location.hash.match(/^#step-(\d+)$/);if(m)show(+m[1],false);else if(location.hash==='#faq')$('faq').scrollIntoView();}
-window.addEventListener('hashchange',fromHash);
-{const m=location.hash.match(/^#step-(\d+)$/);const f=location.hash==='#faq';show(m?+m[1]:0,false);if(f)$('faq').scrollIntoView();}
+document.addEventListener('keydown',e=>{if($('tut').hidden||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')show(cur-1,false)});
+window.addEventListener('hashchange',view);
+view();
 }
 </script>
 </body>

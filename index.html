@@ -161,7 +161,7 @@ footer p{margin:0}
    <h3>把這句話貼給你的 Claude</h3>
    <div class="copy"><span>請幫我安裝 BIM MCP：https://github.com/seamus0622/bim-mcp-guide ，照 README 裡「給 Claude 的安裝步驟」做。</span><button data-copy="請幫我安裝 BIM MCP：https://github.com/seamus0622/bim-mcp-guide ，照 README 裡「給 Claude 的安裝步驟」做。">複製</button></div>
    <p class="sm">Claude 問「允許執行嗎？」按<b>允許</b>。裝完照它說的做 3 件事：完全結束 Claude 再打開 → Revit 按 Always Load → 跟 Claude 說「用 bim_health 檢查 Revit」。</p>
-   <p class="sm mut">需要 Claude 桌面版，而且 Claude 能在你的電腦上執行指令。Claude 說沒辦法的話，改用方法二。</p>
+   <p class="sm mut">會裝在 D 槽（D:\BIM-MCP）。需要 Claude 桌面版，而且 Claude 能在你的電腦上執行指令。Claude 說沒辦法的話，改用方法二。</p>
   </section>
   <section class="way">
    <p class="wk b">方法二 · 看圖自己裝</p>
@@ -213,7 +213,7 @@ const S=[
   <button class="tile" data-k="cl"><span class="ico cl">C</span><span><b>Claude 桌面版</b><small>已經安裝，而且有登入帳號</small></span><i class="ck">✓</i></button>
   <button class="tile" data-k="zp"><span class="ico zp">ZIP</span><span><b>安裝包 zip 檔</b><small>BIM-MCP_R2027_Setup.zip</small></span><i class="ck">✓</i></button>
  </div>`,
- body:`<ol class="plain"><li>左邊三項都有了，就點一下打勾。</li><li>不用另外裝 .NET 或 Python，安裝包裡都有。</li></ol>
+ body:`<ol class="plain"><li>左邊三項都有了，就點一下打勾。</li><li>電腦要有 <b>D 槽</b>，BIM MCP 一律裝在 D:\\BIM-MCP。沒有 D 槽請先找 BIM 組。</li><li>不用另外裝 .NET 或 Python，安裝包裡都有。</li></ol>
  <p class="note"><b>還沒有安裝包？</b>按這裡下載，存到「下載」資料夾就好：<br><a class="dl" style="font-size:16px;margin-top:8px" href="https://github.com/seamus0622/bim-mcp-guide/releases/latest/download/BIM-MCP_R2027_Setup.zip">↓ 下載 BIM-MCP_R2027_Setup.zip</a></p>
  <p class="note"><b>還沒有 Claude 桌面版？</b>請先找 BIM 組協助安裝並登入，再回來這一頁。</p>`},
 
@@ -267,7 +267,7 @@ const S=[
 {r:'等完成',t:'等黑色視窗跑完',
  pic:`<div class="win"><div class="bar"><span class="ico cm sm">&gt;_</span><span class="t">C:\\Windows\\System32\\cmd.exe</span></div><div class="con" id="con"></div></div>`,
  body:`<ol><li>畫面會從 <b>[1/6]</b> 跑到 <b>[6/6]</b>，稍等一下，什麼都不用按。</li><li>看到綠字「<b>安裝完成</b>」。</li><li>按鍵盤<b>任意一個鍵</b>，視窗就會關掉。</li></ol>
- <p class="note">預設裝到 <strong>D:\\BIM-MCP</strong>；電腦沒有 D 槽就自動裝到 <strong>C:\\BIM-MCP</strong>。</p>
+ <p class="note">會裝到 <strong>D:\\BIM-MCP</strong>（公司規定一律裝在 D 槽）。</p>
  <p class="note warn"><b>出現紅字「安裝失敗」？</b><button class="go" data-go="faq">看下面「卡住了？」</button>，照紅字的內容處理。</p>`},
 
 {r:'開 Claude',t:'重新打開 Claude',
@@ -318,10 +318,10 @@ const F=[
  ['黃字：找不到 Revit 2027 的安裝痕跡','安裝會繼續跑完，不用緊張。但請確認這台電腦真的有裝 Revit 2027，沒有的話外掛不會出現。',0],
  ['Revit 沒有 BIM MCP 頁籤','<p>1. 確認開的是 <b>Revit 2027</b>，不是 2024 或其他版本。</p><p>2. 開 Revit 時有沒有選「Always Load」？按錯就關掉 Revit 重開再選一次。</p><p>3. 還是沒有：確認這個檔案存在 <code>%APPDATA%\\Autodesk\\Revit\\Addins\\2027\\BIM-MCP.addin</code>（可以貼到檔案總管的網址列），沒有的話重新執行 INSTALL.cmd。</p>',7],
  ['Claude 看不到 bim_ 工具 / 說沒有這個工具','<p>1. 最常見：Claude 沒有<b>完全結束</b>再開。從右下角 ^ → 右鍵 → 結束，再打開一次。</p><p>2. 防毒軟體可能把 <code>bim-mcp.exe</code> 隔離了，請找 IT 或 BIM 組放行。</p><p>3. 紀錄檔在 <code>%LOCALAPPDATA%\\BIM-MCP\\logs\\bim-mcp.log</code>，找 BIM 組時可以一起附上。</p>',2],
- ['安裝程式說改不了 Claude 設定檔（要手動設定）','<p>Claude → 設定 → 開發者 → 編輯設定，在 <code>mcpServers</code> 裡加入下面這行（如果裝在 C 槽，把 D 改成 C），存檔後完全結束 Claude 再開：</p>'+copyBox('"bim-mcp": { "command": "D:\\\\BIM-MCP\\\\server\\\\bim-mcp.exe", "args": [] }'),0],
+ ['安裝程式說改不了 Claude 設定檔（要手動設定）','<p>Claude → 設定 → 開發者 → 編輯設定，在 <code>mcpServers</code> 裡加入下面這行，存檔後完全結束 Claude 再開：</p>'+copyBox('"bim-mcp": { "command": "D:\\\\BIM-MCP\\\\server\\\\bim-mcp.exe", "args": [] }'),0],
  ['同時開著 Revit 2024 和 2027','先跟 Claude 說「執行 bim_target year=2027」，它就會操作 2027 那一個。'+copyBox('執行 bim_target year=2027'),0],
  ['這台電腦也有舊版 Revit 2024 外掛（BIM-MCP 1.0.1）','舊版外掛可能和新版伺服器不相容，請找 BIM 組拿 Revit 2024 用的 3.0.1 版外掛。',0],
- ['想裝到其他磁碟（例如 E 槽）','在解壓出來的資料夾，網址列輸入 <b>cmd</b> 按 Enter，開啟命令提示字元後執行：'+copyBox('INSTALL.cmd -InstallRoot "E:\\BIM-MCP"'),0],
+ ['電腦沒有 D 槽','公司規定 BIM MCP 一律裝在 D 槽（D:\\BIM-MCP）。沒有 D 槽的話請先找 BIM 組，不要自己改裝到 C 槽或其他位置。',0],
  ['要解除安裝','先關掉 Revit 和 Claude，在安裝包資料夾雙擊 <b>UNINSTALL.cmd</b>。',0]
 ];
 
